@@ -1,0 +1,43 @@
+SENTINEL AI R9 DEV1 TEST RESULTS
+
+Backend compile:
+  python -m compileall -q backend tests
+  PASS
+
+Full backend regression suite:
+  python -m unittest discover -s tests -q
+  PASS — 132 tests
+
+R9-specific coverage includes:
+  - missing hardware/tools and unsupported chipset unknown-state handling
+  - driver-reported monitor mode versus unverified injection capability
+  - invalid PCAP signature and file size rejection
+  - tshark unavailable path does not claim packet parsing
+  - offline I/Q validation, 256-bin averaged FFT spectrum and bounds
+  - RTL-SDR receive-only adapter bounds, shell-free argument handling and exact serial
+  - invalid Bluetooth MAC handling
+  - reviewer-key and separate-reviewer enforcement
+  - exact asset and operation permission denial
+  - authorization revocation and expiry denial
+  - permission revocation denial
+  - wrong confirmation denial
+  - disconnected Bluetooth adapter error without false success
+  - Wi-Fi history, WEP heuristic, and operator/audit record
+  - capture import permission denial, confirmation enforcement, stored evidence and project-scoped raw capture export
+  - GATT unsupported path returns 501 and audits attempt without device interaction
+  - SDR I/Q import requires exact approved asset, permission and confirmation
+  - live RTL-SDR receive route requires exact serial permission and confirmation
+
+Frontend:
+  - TypeScript transpileModule syntax check: PASS, 8 TS/TSX files, zero syntax diagnostics.
+  - npm run build / full tsc: NOT VERIFIED; React, React types, lucide-react and frontend node_modules are not installed in this environment. The command fails on missing modules/JSX declarations.
+
+Hardware/integration:
+  - Physical Kali: NOT TESTED.
+  - Physical Wi-Fi/Bluetooth/SDR/NFC: NOT TESTED; RTL-SDR capture adapter is mocked only.
+  - BlueZ pair/connect/discovery on real hardware: NOT TESTED.
+  - tshark real PCAP parse: NOT TESTED (fixture path tests validation/unavailable handling).
+  - No live capture, RF transmit, packet injection or configuration change was run.
+
+Warnings:
+  Existing SQLite migration tests emit non-fatal ResourceWarning messages for connection lifecycle in migration helpers; test suite passes. This was not changed as part of R9.

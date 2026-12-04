@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+set -a
+. /etc/sentinel-ai/sentinel.env
+set +a
+export PYTHONPATH=/opt/sentinel-ai/app/backend
+export PYTHONUNBUFFERED=1
+cd /opt/sentinel-ai/app/backend
+exec /opt/sentinel-ai/venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8765 --workers 1 --proxy-headers --forwarded-allow-ips=127.0.0.1 >>/var/log/sentinel-ai/api.log 2>&1

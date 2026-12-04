@@ -1,0 +1,24 @@
+SENTINEL AI R10 DEV1 — TEST RESULTS
+==================================
+
+Build environment: Debian GNU/Linux 13 (trixie), x86_64, Python 3.13, Node.js 22.
+
+Backend:
+- python -m compileall -q backend tests: PASS
+- python -m unittest discover -s tests -q: PASS (147 tests)
+- - R3–R9 regression tests retained: PASS
+- R9-to-R10 migration test confirms existing R9 Bluetooth permissions/activity survive schema 10: PASS
+- R10 parser tests: AD JSON, LDIF unfolding/base64, domain controller/group/user parsing, Entra role mapping, AWS IAM response shapes, GCP IAM bindings, secret redaction, unsupported provider and empty/malformed data.
+- R10 API tests: exact project asset, exact identifier, independent reviewer vs uploader, permission denial, operation allowlist, explicit confirmation, expired/revoked authorization, permission revocation, inventory persistence, graph generation, risk findings and remediation tracking.
+- SQLite schema migration: version 10, 9 R10 tables, fresh DB integrity: PASS
+- FastAPI import/OpenAPI generation: PASS (11 R10 API paths)
+
+Frontend:
+- TypeScript transpileModule syntax diagnostics: 9 TS/TSX files, 0 syntax errors.
+- Full tsc project typecheck / Vite production build: NOT VERIFIED; React/Lucide dependencies are not installed in the restricted build environment.
+
+Not physically validated:
+- Kali 2026.3, ARM64, Windows host, Active Directory/LDAPS, Entra tenant, AWS account, GCP project, real LDAP/Kerberos ticket, or provider CLI credentials.
+- No live identity changes are implemented. Cloud CLI commands and LDAP queries are read-only and gated by exact-target reviewer permissions.
+
+Non-fatal pre-existing SQLite ResourceWarning messages appeared in some regression tests; all tests completed successfully.

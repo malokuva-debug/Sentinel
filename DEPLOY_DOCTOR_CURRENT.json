@@ -1,0 +1,20 @@
+{
+  "distribution": "Debian GNU/Linux 13 (trixie)",
+  "distribution_id": "debian",
+  "release": "13",
+  "kernel": "6.18.57",
+  "architecture": "amd64",
+  "cpu": {
+    "model": "AMD EPYC 9V74 80-Core Processor",
+    "logical_cores": 3
+  },
+  "ram_mb": 5948,
+  "disk_free_bytes": 32005062656,
+  "python": "3.13.5",
+  "node": "v22.16.0",
+  "package_manager": "apt/dpkg",
+  "service_manager": "start-stop-daemon",
+  "required_dependencies_missing": [],
+  "candidate_compatibility": "Kali/Debian amd64/arm64 dependency-gated; this report is not a platform certification",
+  "ready": true
+}

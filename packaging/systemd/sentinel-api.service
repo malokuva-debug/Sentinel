@@ -1,0 +1,57 @@
+[Unit]
+Description=SENTINEL AI local assessment platform
+Documentation=file:/opt/sentinel-ai/app/docs/R17_8_AUTOMATION_EXTENSIBILITY.md
+After=local-fs.target network.target
+Wants=network.target
+ConditionPathExists=/etc/sentinel-ai/sentinel.env
+
+[Service]
+Type=simple
+User=sentinel
+Group=sentinel
+WorkingDirectory=/opt/sentinel-ai/app/backend
+EnvironmentFile=/etc/sentinel-ai/sentinel.env
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHONPATH=/opt/sentinel-ai/app/backend
+ExecStartPre=/opt/sentinel-ai/venv/bin/python -c "from app.db import init_db; import asyncio; asyncio.run(init_db())"
+ExecStart=/opt/sentinel-ai/venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8765 --workers 1 --proxy-headers --forwarded-allow-ips=127.0.0.1
+Restart=on-failure
+RestartSec=5s
+TimeoutStartSec=120
+TimeoutStopSec=45
+KillSignal=SIGTERM
+UMask=0077
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+LockPersonality=true
+RestrictSUIDSGID=true
+RemoveIPC=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+AmbientCapabilities=
+ReadWritePaths=/var/lib/sentinel-ai
+RuntimeDirectory=sentinel-ai
+RuntimeDirectoryMode=0750
+StateDirectory=sentinel-ai
+StateDirectoryMode=0750
+LogsDirectory=sentinel-ai
+LogsDirectoryMode=0750
+
+MemoryMax=2G
+CPUQuota=200%
+TasksMax=192
+LimitNOFILE=8192
+LimitNPROC=192
+
+[Install]
+WantedBy=multi-user.target

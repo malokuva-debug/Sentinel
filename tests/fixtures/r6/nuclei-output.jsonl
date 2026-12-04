@@ -1,0 +1,1 @@
+{"template-id":"sentinel-http-missing-hsts","info":{"name":"Missing HSTS","severity":"info","classification":{}},"type":"http","matched-at":"https://example.test"}

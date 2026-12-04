@@ -1,0 +1,26 @@
+SENTINEL AI R15 DEV1 — TEST RESULTS
+===================================
+
+Executed in the project container on 2026-11-26.
+
+PASS
+- Python compileall: backend and tests.
+- Full unittest suite: 257 tests passed.
+- R15-focused tests: authentication/bootstrap/session revocation, project membership isolation, finding lifecycle, comments, control mapping, independent named risk approval, reviewer retest with linked evidence, evidence SHA-256 verification and tamper detection, PDF/HTML/DOCX/CSV/JSON exports, report author/reviewer separation, client token publication/revocation, client data boundary, R6/R7/R10 report aggregation, comparison snapshots, password hashing and HTML escaping.
+- R14 schema 14 -> R15 schema 16 and R15 schema 15 -> 16 additive migration tests.
+- FastAPI OpenAPI generation: PASS, 200 total paths and 32 R15 paths.
+- Frontend TS/TSX syntax transpilation: 15 files, zero syntax diagnostics.
+- ReportLab PDF generation and python-docx DOCX generation exercised by API tests.
+
+NOT VERIFIED / LIMITATIONS
+- `npm run build` could not complete because React and lucide-react dependencies are not installed in this offline build environment. `npm install --no-audit --no-fund` timed out. TSX syntax transpilation passed, but full TypeScript semantic checking and Vite production bundling remain unverified.
+- No remote client portal deployment. API is intentionally loopback-only.
+- No external SSO/MFA/IdP integration, email delivery or remote hosting.
+- No physical Kali/Windows or browser/device testing performed in this milestone.
+- Evidence is hashed and verified but not encrypted at rest or immutable against host administrator access.
+- Compliance crosswalks are curated starter mappings, not complete normative catalogs or certification.
+- Overall risk is a severity-count heuristic; professional human review remains required.
+- Other than R6/R7/R10 and R15 normalized findings, not every module's observations are automatically represented as report findings.
+- Existing SQLite ResourceWarning messages in older migration fixtures remain non-fatal; the full suite passed.
+
+RESULT: Backend R15 DEV1 regression suite passes. Frontend production build and remote deployment are not certified.

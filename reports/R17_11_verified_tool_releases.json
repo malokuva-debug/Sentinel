@@ -1,0 +1,97 @@
+{
+  "reviewed_at": "2026-11-30",
+  "verified_releases": [
+    {
+      "tool_id": "trivy",
+      "name": "Trivy",
+      "version": "0.76.2",
+      "released": "2026-11-05",
+      "source": "https://github.com/aquasecurity/trivy/releases/tag/v0.76.2",
+      "signature_status": "GitHub release signature verified upstream",
+      "purpose": "Filesystem, dependency, secret and IaC scanning",
+      "integration_state": "existing_registry; local filesystem adapter; runtime scan not revalidated in this checkpoint"
+    },
+    {
+      "tool_id": "semgrep",
+      "name": "Semgrep",
+      "version": "1.187.0",
+      "released": "2026-11-24",
+      "source": "https://github.com/semgrep/semgrep/releases/tag/v1.187.0",
+      "signature_status": "Upstream immutable release record",
+      "purpose": "SAST and data-flow analysis",
+      "integration_state": "registry_only; execution adapter not enabled"
+    },
+    {
+      "tool_id": "osv_scanner",
+      "name": "OSV-Scanner",
+      "version": "2.7.1",
+      "released": "2026-11-09",
+      "source": "https://github.com/google/osv-scanner/releases/tag/v2.7.1",
+      "signature_status": "GitHub release signature verified upstream",
+      "purpose": "Dependency and lockfile vulnerability scanning",
+      "integration_state": "existing_registry; local lockfile adapter; runtime scan not revalidated in this checkpoint"
+    },
+    {
+      "tool_id": "syft",
+      "name": "Syft",
+      "version": "1.57.2",
+      "released": "2026-11-16",
+      "source": "https://github.com/anchore/syft/releases/tag/v1.57.2",
+      "signature_status": "GitHub release signature verified upstream; release checksums and attestation published",
+      "purpose": "SBOM generation and package cataloguing",
+      "integration_state": "registry_only; execution adapter not enabled"
+    },
+    {
+      "tool_id": "grype",
+      "name": "Grype",
+      "version": "0.122.1",
+      "released": "2026-11-18",
+      "source": "https://github.com/anchore/grype/releases/tag/v0.122.1",
+      "signature_status": "GitHub release signature verified upstream",
+      "purpose": "SBOM and package vulnerability matching",
+      "integration_state": "registry_only; execution adapter not enabled"
+    },
+    {
+      "tool_id": "cosign",
+      "name": "Sigstore Cosign",
+      "version": "3.1.6",
+      "released": "2026-11-25",
+      "source": "https://github.com/sigstore/cosign/releases/tag/v3.1.6",
+      "signature_status": "Immutable release; tag and GitHub release signature verified upstream",
+      "purpose": "Artifact signature and attestation verification",
+      "integration_state": "new_registry_entry; discovery only"
+    },
+    {
+      "tool_id": "garak",
+      "name": "NVIDIA garak",
+      "version": "0.17.1",
+      "released": "2026-10-16",
+      "source": "https://github.com/NVIDIA/garak/releases/tag/v0.17.1",
+      "signature_status": "Release commit signed with verified committer signature",
+      "purpose": "LLM vulnerability probing and safety evaluation",
+      "integration_state": "new_registry_entry; discovery only; no model probes executed"
+    },
+    {
+      "tool_id": "pyrit",
+      "name": "Microsoft PyRIT",
+      "version": "1.2.1",
+      "released": "2026-11-18",
+      "source": "https://github.com/microsoft/PyRIT/releases/tag/v1.2.1",
+      "signature_status": "Upstream release record; packaging-only patch",
+      "purpose": "Generative AI red-team scenarios, scoring and repeatable assessments",
+      "integration_state": "catalogue_only; not installed or wired to execution"
+    }
+  ],
+  "candidate_releases": [
+    {
+      "tool_id": "scorecard",
+      "name": "OpenSSF Scorecard",
+      "observed_version": "5.7.0",
+      "observed_date": "2026-11-18",
+      "source": "https://www.sechot.net/releases",
+      "upstream_release_url": "https://github.com/ossf/scorecard/releases/tag/v5.7.0",
+      "verification_status": "third_party_tracker_observed_upstream_tag_not_independently_verified",
+      "purpose": "Repository supply-chain and security-practice posture"
+    }
+  ]
+}

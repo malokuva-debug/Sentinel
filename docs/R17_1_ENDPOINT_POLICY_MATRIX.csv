@@ -1,0 +1,269 @@
+method,path,endpoint,authentication,authorization_policy
+GET,/api/health,health,public health endpoint,No user session; operation is limited by endpoint design
+GET,/api/system/capabilities,system_capabilities,public static capability summary,No user session; operation is limited by endpoint design
+GET,/api/r4/tools,r4_tools,R15 session,Central account-role boundary plus route-specific object authorization or authenticated read-only policy
+GET,/api/r4/profiles,r4_profiles,R15 session,Central account-role boundary plus route-specific object authorization or authenticated read-only policy
+POST,/api/r4/tools/install,install_tool_profile,R15 session,Administrator-only (plus reviewer key where applicable)
+POST,/api/r4/repositories/refresh,refresh_repositories,R15 session,Administrator-only (plus reviewer key where applicable)
+GET,/api/r4/jobs,r4_jobs,R15 session,Global listing administrator-only; individual jobs require project binding and membership; unbound jobs fail closed
+POST,/api/r4/jobs/{job_id}/cancel,cancel_r4_job,R15 session,Global listing administrator-only; individual jobs require project binding and membership; unbound jobs fail closed
+GET,/api/r4/jobs/{job_id}/artifacts,r4_job_artifacts,R15 session,Global listing administrator-only; individual jobs require project binding and membership; unbound jobs fail closed
+GET,/api/r4/jobs/{job_id}/log,download_job_log,R15 session,Global listing administrator-only; individual jobs require project binding and membership; unbound jobs fail closed
+GET,/api/r4/jobs/{job_id}/install.log,download_install_log,R15 session,Global listing administrator-only; individual jobs require project binding and membership; unbound jobs fail closed
+GET,/api/r4/jobs/{job_id}/artifacts/{artifact_id},download_r4_artifact,R15 session,Global listing administrator-only; individual jobs require project binding and membership; unbound jobs fail closed
+GET,/api/system/health,system_health,R15 session,Central account-role boundary plus route-specific object authorization or authenticated read-only policy
+GET,/api/system/database/backup,download_database_backup,R15 session,Administrator-only (plus reviewer key where applicable)
+POST,/api/system/database/restore,restore_database_backup,R15 session,Administrator-only (plus reviewer key where applicable)
+GET,/api/audit/integrity,audit_integrity,R15 session,Administrator-only (plus reviewer key where applicable)
+GET,/api/tools,tool_catalog,R15 session,Central account-role boundary plus route-specific object authorization or authenticated read-only policy
+POST,/api/authorizations/upload,upload_authorization,R15 session,Central account-role boundary plus route-specific object authorization or authenticated read-only policy
+GET,/api/authorizations,list_authorizations,R15 session,Reviewer or administrator role
+POST,/api/authorizations/{doc_id}/review,review_authorization,R15 session,Central account-role boundary plus route-specific object authorization or authenticated read-only policy
+POST,/api/authorizations/{doc_id}/revoke,revoke_authorization,R15 session,Central account-role boundary plus route-specific object authorization or authenticated read-only policy
+GET,/api/wireless/adapters,wireless_adapters,R15 session,Central account-role boundary plus route-specific object authorization or authenticated read-only policy
+GET,/api/wireless/wifi,wireless_wifi,R15 session,Central account-role boundary plus route-specific object authorization or authenticated read-only policy
+POST,/api/wireless/bluetooth/discover,wireless_bluetooth_discover,R15 session,Central account-role boundary plus route-specific object authorization or authenticated read-only policy
+GET,/api/wireless/assets,wireless_assets,R15 session,Reviewer or administrator role
+POST,/api/wireless/assets/approve,approve_wireless_asset,R15 session,Central account-role boundary plus route-specific object authorization or authenticated read-only policy
+POST,/api/wireless/bluetooth/{operation},wireless_bluetooth_operation,R15 session,Central account-role boundary plus route-specific object authorization or authenticated read-only policy
+POST,/api/wireless/assets/{asset_id}/revoke,revoke_wireless_asset,R15 session,Central account-role boundary plus route-specific object authorization or authenticated read-only policy
+GET,/api/r4/assets,r4_assets,R15 session,Membership-filtered collection or resource lookup; only authorized linked assets/evidence are visible to members
+GET,/api/r4/evidence,r4_evidence,R15 session,Membership-filtered collection or resource lookup; only authorized linked assets/evidence are visible to members
+GET,/api/r4/evidence/{evidence_id}/verify,verify_r4_evidence,R15 session,Membership-filtered collection or resource lookup; only authorized linked assets/evidence are visible to members
+GET,/api/r5/projects,r5_list_projects,R15 session,Membership-filtered collection or resource lookup; only authorized linked assets/evidence are visible to members
+POST,/api/r5/projects,r5_create_project,R15 session,Membership-filtered collection or resource lookup; only authorized linked assets/evidence are visible to members
+GET,/api/r5/projects/{project_id},r5_get_project,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r5/projects/{project_id}/assets,r5_add_asset,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r5/projects/{project_id}/assets,r5_assets,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r5/projects/{project_id}/relationships,r5_relationship,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r5/projects/{project_id}/graph,r5_graph,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r5/projects/{project_id}/snapshots,r5_snapshot,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r5/projects/{project_id}/changes,r5_changes,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r5/projects/{project_id}/export,r5_export,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/targets,targets,R15 session,"Administrator-only legacy scan/target boundary; target registration and scan start still validate approved document, exact host and expiry"
+POST,/api/targets,add_target,R15 session,"Administrator-only legacy scan/target boundary; target registration and scan start still validate approved document, exact host and expiry"
+POST,/api/scans,start_scan,R15 session,"Administrator-only legacy scan/target boundary; target registration and scan start still validate approved document, exact host and expiry"
+GET,/api/scans,scans,R15 session,"Administrator-only legacy scan/target boundary; target registration and scan start still validate approved document, exact host and expiry"
+GET,/api/scans/{sid},scan_detail,R15 session,"Administrator-only legacy scan/target boundary; target registration and scan start still validate approved document, exact host and expiry"
+POST,/api/scans/{sid}/cancel,cancel,R15 session,"Administrator-only legacy scan/target boundary; target registration and scan start still validate approved document, exact host and expiry"
+POST,/api/scans/{sid}/analyze,analyze,R15 session,"Administrator-only legacy scan/target boundary; target registration and scan start still validate approved document, exact host and expiry"
+GET,/api/scans/{sid}/report,report,R15 session,"Administrator-only legacy scan/target boundary; target registration and scan start still validate approved document, exact host and expiry"
+GET,/api/r6/adapters,r6_adapter_catalog,R15 session,Central account-role boundary plus route-specific object authorization or authenticated read-only policy
+POST,/api/r6/projects/{project_id}/findings,r6_create_finding,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r6/projects/{project_id}/findings,r6_list_findings,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r6/findings/{finding_id}/status,r6_update_status,R15 session,"Central resource-to-project resolution, membership/role and authorization expiry; R6/R7 findings also require in-scope asset link"
+GET,/api/r6/projects/{project_id}/dashboard,r6_dashboard,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r6/projects/{project_id}/correlation,r6_correlation,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r6/projects/{project_id}/trends,r6_trends,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r6/intel/{cve},r6_intelligence,R15 session,Central account-role boundary plus route-specific object authorization or authenticated read-only policy
+GET,/api/r6/intel/status,r6_intel_status,R15 session,Central account-role boundary plus route-specific object authorization or authenticated read-only policy
+POST,/api/r6/projects/{project_id}/local-approvals,r6_approve_local_scan,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r6/projects/{project_id}/adapters/{adapter_id}/run,r6_run_adapter,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r7/adapters,r7_adapters,R15 session,Central account-role boundary plus route-specific object authorization or authenticated read-only policy
+GET,/api/r7/coverage,r7_coverage,R15 session,Central account-role boundary plus route-specific object authorization or authenticated read-only policy
+POST,/api/r7/projects/{project_id}/proxy/request,r7_proxy_request,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r7/projects/{project_id}/proxy/capture,r7_proxy_capture,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r7/projects/{project_id}/proxy/history,r7_proxy_history,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r7/projects/{project_id}/proxy/replay/{history_id},r7_proxy_replay,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r7/projects/{project_id}/crawl,r7_crawl,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r7/projects/{project_id}/routes,r7_routes,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r7/projects/{project_id}/api-documents/import,r7_import_api,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r7/projects/{project_id}/api-documents,r7_api_documents,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r7/projects/{project_id}/identities,r7_add_identity,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r7/projects/{project_id}/identities,r7_list_identities,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r7/projects/{project_id}/tests/passive,r7_passive_tests,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r7/projects/{project_id}/access-comparisons,r7_access_comparison,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r7/projects/{project_id}/access-comparisons,r7_access_comparisons,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r7/projects/{project_id}/findings,r7_findings,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r7/findings/{finding_id}/status,r7_update_finding_status,R15 session,"Central resource-to-project resolution, membership/role and authorization expiry; R6/R7 findings also require in-scope asset link"
+GET,/api/r7/projects/{project_id}/runs,r7_runs,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r8/coverage,r8_coverage,R15 session,Central account-role boundary plus route-specific object authorization or authenticated read-only policy
+GET,/api/r8/adapters,r8_adapters,R15 session,Central account-role boundary plus route-specific object authorization or authenticated read-only policy
+POST,/api/r8/projects/{project_id}/network/assess,r8_network_assess,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r8/projects/{project_id}/inventory,r8_inventory,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r8/projects/{project_id}/graph,r8_infrastructure_graph,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r8/projects/{project_id}/databases/profiles,r8_database_profile,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r8/projects/{project_id}/inventory/import,r8_import_inventory,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r8/projects/{project_id}/network/reviews,r8_network_review,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r8/projects/{project_id}/host-audit/linux,r8_linux_host_audit,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r8/projects/{project_id}/host-audit,r8_linux_host_audit,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r9/coverage,r9_coverage,R15 session,Central account-role boundary plus route-specific object authorization or authenticated read-only policy
+GET,/api/r9/hardware,r9_hardware,R15 session,Central account-role boundary plus route-specific object authorization or authenticated read-only policy
+GET,/api/r9/wifi,r9_wifi,R15 session,Central account-role boundary plus route-specific object authorization or authenticated read-only policy
+GET,/api/r9/sdr,r9_sdr,R15 session,Central account-role boundary plus route-specific object authorization or authenticated read-only policy
+POST,/api/r9/projects/{project_id}/bluetooth/services,r9_bluetooth_services,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r9/projects/{project_id}/assets/register,r9_register_device_asset,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r9/projects/{project_id}/permissions,r9_grant_permission,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r9/projects/{project_id}/permissions/{permission_id}/revoke,r9_revoke_permission,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r9/projects/{project_id}/permissions,r9_permissions,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r9/projects/{project_id}/wifi/history,r9_wifi_history,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r9/projects/{project_id}/wifi/record,r9_wifi_record,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r9/projects/{project_id}/wifi/security-review,r9_wifi_security_review,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r9/projects/{project_id}/captures/{capture_id}/download,r9_capture_download,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r9/projects/{project_id}/captures/{capture_id},r9_capture_evidence,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r9/projects/{project_id}/bluetooth/discover,r9_bluetooth_discover,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r9/projects/{project_id}/bluetooth/action,r9_bluetooth_action,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r9/projects/{project_id}/sdr/receive,r9_sdr_receive,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r9/projects/{project_id}/sdr/analyze-iq,r9_sdr_analyze_iq,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r9/projects/{project_id}/captures/analyze,r9_capture_analyze,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r9/projects/{project_id}/captures,r9_captures,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r9/projects/{project_id}/inventory/record,r9_inventory_record,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r9/projects/{project_id}/activity,r9_activity,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r10/coverage,r10_coverage,R15 session,Central account-role boundary plus route-specific object authorization or authenticated read-only policy
+GET,/api/r10/adapters,r10_adapters,R15 session,Central account-role boundary plus route-specific object authorization or authenticated read-only policy
+POST,/api/r10/projects/{project_id}/permissions,r10_grant_permission,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r10/projects/{project_id}/permissions/{permission_id}/revoke,r10_revoke_permission,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r10/projects/{project_id}/permissions,r10_permissions,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r10/projects/{project_id}/inventory/import,r10_import_inventory,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r10/projects/{project_id}/inventory,r10_inventory,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r10/projects/{project_id}/graph,r10_graph,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r10/projects/{project_id}/findings,r10_findings,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r10/projects/{project_id}/findings/{finding_id}/remediation,r10_remediation,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r10/projects/{project_id}/activity,r10_activity,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r10/projects/{project_id}/connectors/read,r10_connector_read,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r11/catalog,r11_catalog,R15 session,Central account-role boundary plus route-specific object authorization or authenticated read-only policy
+GET,/api/r11/projects/{project_id}/coverage,r11_coverage,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r11/projects/{project_id}/labs,r11_create_lab,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r11/projects/{project_id}/labs,r11_labs,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r11/projects/{project_id}/plans,r11_create_plan,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r11/projects/{project_id}/plans/{plan_id}/approve,r11_approve_plan,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r11/projects/{project_id}/plans/{plan_id}/run,r11_run_plan,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r11/projects/{project_id}/runs/{run_id}/cleanup,r11_cleanup,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r11/projects/{project_id}/runs,r11_runs,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r11/projects/{project_id}/plans,r11_plans,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r11/projects/{project_id}/attack-path-simulation,r11_attack_path_simulation,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r11/projects/{project_id}/approvals/{approval_id}/revoke,r11_revoke_approval,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r11/projects/{project_id}/labs/{lab_id}/dispose,r11_dispose_lab,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r12/catalog,r12_catalog,R15 session,Central account-role boundary plus route-specific object authorization or authenticated read-only policy
+POST,/api/r12/projects/{project_id}/source/analyze,r12_source_analyze,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r12/projects/{project_id}/git/review,r12_git_review,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r12/projects/{project_id}/dependencies/scan,r12_dependencies,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r12/projects/{project_id}/sbom/compare,r12_sbom_compare,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r12/projects/{project_id}/binary/analyze,r12_binary_analyze,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r12/projects/{project_id}/firmware/analyze,r12_firmware_analyze,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r12/projects/{project_id}/containers/analyze,r12_container_analyze,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r12/projects/{project_id}/analyses,r12_analyses,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r12/projects/{project_id}/analyses/{analysis_id},r12_analysis_detail,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r12/projects/{project_id}/sboms,r12_sboms,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r12/projects/{project_id}/sboms/{sbom_id},r12_sbom_detail,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r13/catalog,r13_catalog,R15 session,Central account-role boundary plus route-specific object authorization or authenticated read-only policy
+POST,/api/r13/projects/{project_id}/cases,r13_create_case,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r13/projects/{project_id}/cases,r13_cases,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r13/projects/{project_id}/logs/ingest,r13_ingest_logs,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r13/projects/{project_id}/events,r13_events,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r13/projects/{project_id}/timeline,r13_timeline,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r13/projects/{project_id}/correlations,r13_correlations,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r13/projects/{project_id}/attack/map,r13_attack_map,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r13/projects/{project_id}/attack/mappings,r13_attack_mappings,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r13/projects/{project_id}/detection/rules,r13_make_rule,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r13/projects/{project_id}/detection/validate,r13_validate_rule,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r13/projects/{project_id}/cases/{case_id}/evidence,r13_add_evidence,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r13/projects/{project_id}/cases/{case_id}/evidence,r13_evidence_list,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r13/projects/{project_id}/evidence/{evidence_id}/verify,r13_verify_evidence,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r13/projects/{project_id}/evidence/{evidence_id}/working-copy,r13_export_working_copy,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r13/projects/{project_id}/evidence/{evidence_id}/custody,r13_custody,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r13/projects/{project_id}/cases/{case_id}/remediation-link,r13_remediation_link,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r13/projects/{project_id}/dashboard,r13_dashboard,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r13/projects/{project_id}/edr/outcomes,r13_edr_outcome,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r13/projects/{project_id}/edr/outcomes,r13_edr_outcomes,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r13/projects/{project_id}/siem/export,r13_siem_export,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r14/catalog,r14_catalog,R15 session,Central account-role boundary plus route-specific object authorization or authenticated read-only policy
+GET,/api/r14/status,r14_status,R15 session,Central account-role boundary plus route-specific object authorization or authenticated read-only policy
+GET,/api/r14/models/{model_name:path},r14_model_details,R15 session,Central account-role boundary plus route-specific object authorization or authenticated read-only policy
+POST,/api/r14/models/select,r14_select_model,R15 session,Central account-role boundary plus route-specific object authorization or authenticated read-only policy
+POST,/api/r14/models/pull,r14_pull_model,R15 session,Central account-role boundary plus route-specific object authorization or authenticated read-only policy
+GET,/api/r14/models/jobs/{job_id},r14_pull_status,R15 session,Central account-role boundary plus route-specific object authorization or authenticated read-only policy
+GET,/api/r14/projects/{project_id}/context,r14_context,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r14/projects/{project_id}/chat,r14_chat,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r14/projects/{project_id}/plans,r14_save_plan,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r14/projects/{project_id}/plans,r14_plans,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r14/projects/{project_id}/reports/draft,r14_report_context,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r14/projects/{project_id}/knowledge,r14_knowledge_add,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r14/projects/{project_id}/knowledge,r14_knowledge_list,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r14/projects/{project_id}/plans/generate,r14_generate_plan,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r14/projects/{project_id}/reports/generate,r14_generate_report,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r14/projects/{project_id}/reports,r14_reports,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r15/auth/bootstrap,r15_bootstrap,one-time reviewer-key bootstrap,No user session; operation is limited by endpoint design
+POST,/api/r15/auth/login,r15_login,login endpoint with persistent rate limiting,No user session; operation is limited by endpoint design
+POST,/api/r15/auth/logout,r15_logout,R15 session,Central account-role boundary plus route-specific object authorization or authenticated read-only policy
+GET,/api/r15/auth/me,r15_me,R15 session,Central account-role boundary plus route-specific object authorization or authenticated read-only policy
+POST,/api/r15/users,r15_create_user,R15 session,Administrator-only (plus reviewer key where applicable)
+GET,/api/r15/users,r15_users,R15 session,Administrator-only (plus reviewer key where applicable)
+GET,/api/r15/projects,r15_projects,R15 session,Membership-filtered collection or resource lookup; only authorized linked assets/evidence are visible to members
+POST,/api/r15/projects/{project_id}/members,r15_add_member,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r15/projects/{project_id}/members,r15_members,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r15/projects/{project_id}/findings,r15_create_finding,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r15/projects/{project_id}/findings,r15_findings,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+PATCH,/api/r15/findings/{finding_id},r15_update_finding,R15 session,"Central resource-to-project resolution, membership/role and authorization expiry; R6/R7 findings also require in-scope asset link"
+POST,/api/r15/findings/{finding_id}/retest,r15_retest_finding,R15 session,"Central resource-to-project resolution, membership/role and authorization expiry; R6/R7 findings also require in-scope asset link"
+POST,/api/r15/findings/{finding_id}/comments,r15_comment,R15 session,"Central resource-to-project resolution, membership/role and authorization expiry; R6/R7 findings also require in-scope asset link"
+GET,/api/r15/findings/{finding_id}/history,r15_finding_history,R15 session,"Central resource-to-project resolution, membership/role and authorization expiry; R6/R7 findings also require in-scope asset link"
+POST,/api/r15/findings/{finding_id}/risk-acceptance,r15_request_acceptance,R15 session,"Central resource-to-project resolution, membership/role and authorization expiry; R6/R7 findings also require in-scope asset link"
+POST,/api/r15/risk-acceptance/{request_id}/decision,r15_decide_acceptance,R15 session,"Central resource-to-project resolution, membership/role and authorization expiry; R6/R7 findings also require in-scope asset link"
+GET,/api/r15/findings/{finding_id}/risk-acceptance,r15_acceptance_history,R15 session,"Central resource-to-project resolution, membership/role and authorization expiry; R6/R7 findings also require in-scope asset link"
+GET,/api/r15/projects/{project_id}/risk-acceptances,r15_project_acceptances,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r15/compliance/catalog,r15_compliance_catalog,R15 session,Central account-role boundary plus route-specific object authorization or authenticated read-only policy
+POST,/api/r15/findings/{finding_id}/compliance,r15_map_compliance,R15 session,"Central resource-to-project resolution, membership/role and authorization expiry; R6/R7 findings also require in-scope asset link"
+GET,/api/r15/projects/{project_id}/compliance/findings,r15_compliance_findings,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r15/projects/{project_id}/compliance,r15_project_compliance,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r15/projects/{project_id}/compliance,r15_map_external_compliance,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r15/findings/{finding_id}/compliance,r15_get_compliance,R15 session,"Central resource-to-project resolution, membership/role and authorization expiry; R6/R7 findings also require in-scope asset link"
+POST,/api/r15/projects/{project_id}/evidence,r15_upload_evidence,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r15/projects/{project_id}/evidence,r15_list_evidence,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r15/evidence/{evidence_id}/download,r15_download_evidence,R15 session,"Central resource-to-project resolution, membership/role and authorization expiry; R6/R7 findings also require in-scope asset link"
+POST,/api/r15/projects/{project_id}/reports,r15_create_report,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r15/projects/{project_id}/reports,r15_reports,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r15/reports/{report_id}/export/{fmt},r15_export_report,R15 session,"Central resource-to-project resolution, membership/role and authorization expiry; R6/R7 findings also require in-scope asset link"
+POST,/api/r15/reports/{report_id}/approve,r15_approve_report,R15 session,"Central resource-to-project resolution, membership/role and authorization expiry; R6/R7 findings also require in-scope asset link"
+POST,/api/r15/reports/{report_id}/publish,r15_publish_report,R15 session,"Central resource-to-project resolution, membership/role and authorization expiry; R6/R7 findings also require in-scope asset link"
+POST,/api/r15/client-grants/{grant_id}/revoke,r15_revoke_client,R15 session,"Central resource-to-project resolution, membership/role and authorization expiry; R6/R7 findings also require in-scope asset link"
+GET,/api/r15/client/report,r15_client_report,Client grant token,"Restricted client report grant, expiry and revocation"
+GET,/api/r15/client/export/{fmt},r15_client_export,Client grant token,"Restricted client report grant, expiry and revocation"
+GET,/api/r15/client/report.html,r15_client_report_html,Client grant token,"Restricted client report grant, expiry and revocation"
+POST,/api/r15/projects/{project_id}/snapshots,r15_snapshot,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r15/projects/{project_id}/comparison,r15_compare,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r15/projects/{project_id}/claim-owner,r15_claim_owner,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r16/catalog,r16_catalog,R15 session,Central account-role boundary plus route-specific object authorization or authenticated read-only policy
+GET,/api/r16/projects/{project_id}/workflows,r16_list_workflows,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r16/projects/{project_id}/workflows,r16_save_workflow,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r16/workflows/{workflow_id}/enable,r16_enable_workflow,R15 session,"Central resource-to-project resolution, membership/role and authorization expiry; R6/R7 findings also require in-scope asset link"
+POST,/api/r16/workflows/{workflow_id}/disable,r16_disable_workflow,R15 session,"Central resource-to-project resolution, membership/role and authorization expiry; R6/R7 findings also require in-scope asset link"
+POST,/api/r16/workflows/{workflow_id}/run,r16_run_workflow,R15 session,"Central resource-to-project resolution, membership/role and authorization expiry; R6/R7 findings also require in-scope asset link"
+GET,/api/r16/projects/{project_id}/runs,r16_list_runs,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r16/runs/{run_id}/cancel,r16_cancel_run,R15 session,"Central resource-to-project resolution, membership/role and authorization expiry; R6/R7 findings also require in-scope asset link"
+GET,/api/r16/runs/{run_id},r16_run_detail,R15 session,"Central resource-to-project resolution, membership/role and authorization expiry; R6/R7 findings also require in-scope asset link"
+POST,/api/r16/approvals/{approval_id}/decision,r16_approval_decision,R15 session,"Central resource-to-project resolution, membership/role and authorization expiry; R6/R7 findings also require in-scope asset link"
+POST,/api/r16/workflows/{workflow_id}/schedules,r16_schedule_workflow,R15 session,"Central resource-to-project resolution, membership/role and authorization expiry; R6/R7 findings also require in-scope asset link"
+GET,/api/r16/projects/{project_id}/schedules,r16_list_schedules,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r16/schedules/{schedule_id}/disable,r16_disable_schedule,R15 session,"Central resource-to-project resolution, membership/role and authorization expiry; R6/R7 findings also require in-scope asset link"
+POST,/api/r16/projects/{project_id}/events/asset-change,r16_asset_change,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r16/projects/{project_id}/webhooks,r16_create_webhook,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r16/projects/{project_id}/webhooks,r16_list_webhooks,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r16/webhooks/{webhook_id}/disable,r16_disable_webhook,R15 session,"Central resource-to-project resolution, membership/role and authorization expiry; R6/R7 findings also require in-scope asset link"
+POST,/api/r16/webhooks/{webhook_id}/events,r16_receive_webhook,Webhook HMAC + timestamp/replay check,"Per-webhook secret, event allowlist, deduplication and current project authorization"
+POST,/api/r16/projects/{project_id}/ci/security-check,r16_ci_check,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+POST,/api/r16/plugins/register,r16_register_plugin,R15 session,Administrator-only (plus reviewer key where applicable)
+POST,/api/r16/plugins/{plugin_record_id}/disable,r16_disable_plugin,R15 session,Administrator-only (plus reviewer key where applicable)
+GET,/api/r16/plugins,r16_plugins,R15 session,Central account-role boundary plus route-specific object authorization or authenticated read-only policy
+POST,/api/r16/workers/register,r16_register_worker,R15 session,Administrator-only (plus reviewer key where applicable)
+POST,/api/r16/workers/{worker_record_id}/projects/{project_id}/assign,r16_assign_worker,R15 session,Administrator-only (plus reviewer key where applicable)
+POST,/api/r16/workflows/{workflow_id}/dispatch-worker,r16_dispatch_worker,R15 session,"Central resource-to-project resolution, membership/role and authorization expiry; R6/R7 findings also require in-scope asset link"
+POST,/api/r16/workers/{worker_record_id}/revoke,r16_revoke_worker,R15 session,Administrator-only (plus reviewer key where applicable)
+POST,/api/r16/workers/heartbeat,r16_worker_heartbeat,Worker bearer identity,"Worker registration/status, lease-token and current project authorization validation"
+POST,/api/r16/workers/claim,r16_worker_claim,Worker bearer identity,"Worker registration/status, lease-token and current project authorization validation"
+POST,/api/r16/workers/jobs/{job_id}/complete,r16_worker_complete,Worker bearer identity,"Worker registration/status, lease-token and current project authorization validation"
+GET,/api/r16/projects/{project_id}/workers,r16_project_workers,R15 session,"Central project membership, account/project role, approved authorization state and expiry; R6–R11 exact asset-scope helper where asset-consuming"
+GET,/api/r16/openapi,r16_api_documentation,R15 session,Central account-role boundary plus route-specific object authorization or authenticated read-only policy
+GET,/api/r17.2/catalog,r172_catalog,R15 session,Authenticated read-only catalog; no execution
+POST,/api/r17.2/projects/{project_id}/jobs,r172_submit_job,R15 session,Project owner/operator; current approved project authorization; optional exact asset/finding/evidence ownership; atomic quota/idempotency; independent reviewer approval required before queueing
+GET,/api/r17.2/projects/{project_id}/jobs,r172_list_jobs,R15 session,Project membership; project-scoped list
+GET,/api/r17.2/projects/{project_id}/jobs/{job_id},r172_get_job,R15 session,Project membership and exact job-project binding
+POST,/api/r17.2/projects/{project_id}/jobs/{job_id}/approve,r172_approve_job,R15 session,Independent project reviewer/admin; requester cannot approve own job; pending approval only
+POST,/api/r17.2/projects/{project_id}/jobs/{job_id}/approval/revoke,r172_revoke_job_approval,R15 session,Independent project reviewer/admin; revocation immediately cancels active work; terminal approvals cannot be retroactively revoked
+POST,/api/r17.2/projects/{project_id}/jobs/{job_id}/cancel,r172_cancel_job,R15 session,Job owner or administrator; project owner/operator membership
+POST,/api/r17.2/projects/{project_id}/jobs/{job_id}/pause,r172_pause_job,R15 session,Job owner or administrator; only cooperative R8 TCP, R12 source analysis and R16 read-only workflow adapters
+POST,/api/r17.2/projects/{project_id}/jobs/{job_id}/resume,r172_resume_job,R15 session,Job owner or administrator; current authorization and approval revalidated
+POST,/api/r17.2/projects/{project_id}/jobs/{job_id}/retry,r172_retry_job,R15 session,Job owner or administrator; creates a new job and fresh independent approval
+GET,/api/r17.2/projects/{project_id}/jobs/{job_id}/events,r172_job_events,R15 session,Project membership and exact job-project binding; output redacted and bounded
+GET,/api/r17.2/projects/{project_id}/jobs/{job_id}/events/verify,r172_verify_job_events,R15 session,Project membership and exact job-project binding; verifies append-only per-job event hash chain
+WS,/api/r17.2/projects/{project_id}/jobs/{job_id}/stream,r172_job_stream,R15 session cookie or bearer session plus strict Origin,Project membership and exact job-project binding rechecked every 500 ms; session revocation closes stream

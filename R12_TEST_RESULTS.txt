@@ -1,0 +1,42 @@
+SENTINEL AI R12 DEV1 — TEST RESULTS
+===================================
+
+Baseline archive: SENTINEL_AI_R11_DEV1.zip
+Archive integrity: PASS (verified before extraction)
+Database schema: 12 (additive migration)
+
+Backend:
+- python -m compileall -q backend tests: PASS
+- python -m unittest discover -s tests -q: PASS
+- Total tests: 180 passed
+- Existing R3–R11 regression tests retained and passing.
+- R12 source/secret scanning, path and size bounds: PASS
+- Requirements/package.json/Go/Cargo/Maven dependency parsing: PASS
+- CycloneDX generation and component/version comparison: PASS
+- Uploaded Git commit/diff review and secret masking: PASS
+- ELF/PE/unknown binary parser fixtures: PASS
+- Docker-save archive metadata and environment-secret masking: PASS
+- ZIP/TAR firmware traversal/link checks: PASS
+- R11-to-R12 additive migration and legacy data preservation: PASS
+
+API:
+- FastAPI import and OpenAPI generation: PASS
+- API version: 12.0.0-dev1
+- R12 OpenAPI paths registered: 12
+
+Frontend:
+- TSX/TS syntax transpilation: 11 files, 0 syntax diagnostics
+- Full tsc project typecheck: NOT VERIFIED; React, React DOM and lucide-react dependencies are absent.
+- Vite production build: NOT VERIFIED; frontend dependencies are not installed.
+
+Non-fatal note:
+- The legacy SQLite migration tests emit ResourceWarning messages for unclosed test database connections. All tests pass; this warning is not introduced as a test failure by R12.
+
+Not tested:
+- Physical production repositories or firmware samples
+- External CVE/advisory feed integrations
+- Live Semgrep/Gitleaks/Syft/Trivy/Grype/OSV-Scanner execution
+- Ghidra/GDB/radare2 debugging or disassembly
+- Container layer package vulnerability scanning
+- Fuzzing or dynamic execution
+- Full firmware filesystem extraction/carving

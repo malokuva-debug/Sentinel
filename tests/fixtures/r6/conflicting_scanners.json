@@ -1,0 +1,1 @@
+[{"source_tool":"scanner-a","evidence_type":"observation","verified_signal":false,"result":"potential issue"},{"source_tool":"scanner-b","evidence_type":"configuration","verified_signal":true,"result":"configuration differs"}]

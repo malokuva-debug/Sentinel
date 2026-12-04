@@ -1,0 +1,9 @@
+{
+  "id": "example.inventory.metadata",
+  "version": "1.0.0",
+  "api_version": "16",
+  "trusted_source": "organization_signed",
+  "permissions": ["project.read", "asset.read"],
+  "capabilities": ["inventory"],
+  "signature": "REPLACE_WITH_HMAC_SIGNATURE_FROM_ORGANIZATION_TRUST_KEY"
+}

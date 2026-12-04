@@ -1,0 +1,36 @@
+SENTINEL R13 DEV1 TEST RESULTS
+
+Backend verification:
+- Python compileall: PASS
+- Full regression suite: 201 tests PASS
+- R3-R12 regression suite retained
+- R13 parser, API, scope, custody and migration tests: PASS
+- SQLite schema 13 migration and integrity: PASS
+- FastAPI OpenAPI generation: PASS (154 total paths; 18 R13 paths)
+
+R13 test coverage:
+- JSONL and syslog-like log normalization
+- Windows event XML and CSV export parsing (not binary EVTX)
+- Secret masking before event persistence
+- Candidate ATT&CK mappings explicitly unverified
+- Detection rule validation against supplied sample events only
+- Project/case boundary enforcement
+- Evidence original/working-copy SHA-256 equality at acquisition
+- Tampered working-copy detection and export denial
+- Custody logging, access logging and working-copy export
+- SIEM-oriented ECS export and manual EDR outcomes
+- Shared user/source entity correlation
+
+Frontend:
+- TypeScript TSX syntax transpilation: 12 files, zero syntax diagnostics
+- Full TypeScript typecheck / Vite production build: NOT VERIFIED (React/Lucide dependencies unavailable)
+
+Environment limitations:
+- Debian 13 x86_64 build container, not physical Kali.
+- No live Splunk, Microsoft Sentinel, Elastic or EDR connector credentials.
+- No physical Windows host or EVTX binary parser validation.
+- Advanced time-window correlation, timezone normalization, clock-skew correction and causal analysis are not implemented.
+
+Non-fatal warnings:
+- Existing SQLite ResourceWarnings for unclosed connections in legacy tests remain; all 201 tests pass.
+- FastAPI on_event deprecation warnings originate from the preserved R3-R12 application lifecycle implementation.

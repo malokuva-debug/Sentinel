@@ -1,0 +1,20 @@
+/var/log/sentinel-ai/install-*.log /var/log/sentinel-ai/installation-report.txt {
+    daily
+    rotate 14
+    compress
+    delaycompress
+    missingok
+    notifempty
+    su root root
+}
+
+/var/log/sentinel-ai/api.log {
+    daily
+    rotate 14
+    compress
+    delaycompress
+    missingok
+    notifempty
+    copytruncate
+    su sentinel sentinel
+}

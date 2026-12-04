@@ -1,0 +1,23 @@
+id: sentinel-http-missing-hsts
+info:
+  name: Missing Strict-Transport-Security Header
+  author: SENTINEL AI
+  severity: info
+  description: Observes whether an HTTPS response includes the Strict-Transport-Security header. This is a configuration observation, not proof of an exploitable vulnerability.
+  tags: sentinel,safe,misconfiguration,headers
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}"
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+          - 301
+          - 302
+          - 307
+          - 308
+      - type: dsl
+        dsl:
+          - "!contains(tolower(all_headers), 'strict-transport-security:')"

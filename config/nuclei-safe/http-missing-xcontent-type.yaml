@@ -1,0 +1,23 @@
+id: sentinel-http-missing-x-content-type
+info:
+  name: Missing X-Content-Type-Options Header
+  author: SENTINEL AI
+  severity: info
+  description: Observes whether a response includes X-Content-Type-Options: nosniff. This is a hardening observation, not proof of exploitability.
+  tags: sentinel,safe,misconfiguration,headers
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}"
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+          - 301
+          - 302
+          - 307
+          - 308
+      - type: dsl
+        dsl:
+          - "!contains(tolower(all_headers), 'x-content-type-options: nosniff')"

@@ -1,0 +1,31 @@
+SENTINEL R14 DEV1 TEST RESULTS
+
+Backend:
+- Python compileall: PASS
+- unittest discover: 226 tests PASS (full R3-R13 regression plus R14)
+- FastAPI OpenAPI generation: PASS; 166 total paths, 14 R14 paths
+- SQLite schema 14 migration/integrity: PASS
+- Authorization revocation blocks R14 project context: PASS
+- Proposed plans are never executable: PASS
+- Exact approved target validation: PASS
+- Ollama loopback endpoint validation: PASS
+- Unknown citation removal: PASS
+- Prompt-injection/untrusted evidence policy fixtures: PASS
+- Secret redaction in JSON-like text: PASS
+- Knowledge chunking and retrieval: PASS
+- Model status endpoint: PASS (does not assume a model is installed)
+- R13 schema 13 to R14 schema 14 additive upgrade: PASS
+- Knowledge API ingestion and project scoping: PASS
+- Exact plan target must be in approved scope: PASS
+- Report generation refuses when no model selected: PASS
+
+Frontend:
+- 13 TSX files syntax-transpiled with TypeScript: PASS, zero syntax diagnostics
+- Full TypeScript typecheck / Vite production build: NOT VERIFIED; React/Lucide dependencies unavailable.
+
+External integrations:
+- Ollama installed/running: NOT AVAILABLE IN BUILD ENVIRONMENT
+- Model pull/inference/offline model operation: NOT PHYSICALLY VERIFIED
+- Physical Kali/Windows/GPU validation: NOT PERFORMED
+
+Non-fatal pre-existing SQLite ResourceWarning messages were observed in migration/test fixtures. All tests passed.

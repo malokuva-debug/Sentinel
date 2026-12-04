@@ -1,0 +1,14 @@
+SENTINEL AI R7 DEV1 — TEST RESULTS
+
+Backend suite: 98 tests passed (unittest discover -s tests -v)
+Python compileall: PASS (backend/app, tests, tools)
+Shell syntax: PASS (install.sh, packaging/install-privileged-broker.sh)
+Frontend TS/TSX transpilation: PASS (6 files, 0 syntax diagnostics)
+Database migration: R7 migration 7; R6 projects/findings/intelligence preserved by migration test
+API integration: exact project scope, local HTTP capture, safe-method replay with ephemeral credentials, credential/query redaction, same-origin crawl, form discovery, passive checks, API import, role comparison, prohibited method/out-of-scope rejection
+
+NOT VERIFIED:
+- Full TypeScript project typecheck and Vite production build (React/Lucide dependencies absent)
+- Live mitmproxy/browser CA setup and capture in an installed browser profile
+- Kali 2026.3 install/runtime validation
+- Active DAST checks and automated authenticated-role execution (not implemented in DEV1)

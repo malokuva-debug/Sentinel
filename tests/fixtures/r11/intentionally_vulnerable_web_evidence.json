@@ -1,0 +1,10 @@
+{
+  "fixture_id": "r11-intentionally-vulnerable-web-01",
+  "description": "Offline training fixture representing a deliberately misconfigured web endpoint. It is evidence data only and is never started as a service.",
+  "finding_reference": "CVE-TRAINING-0001",
+  "evidence": "Finding CVE-TRAINING-0001: fixture response missing Strict-Transport-Security and Content-Security-Policy. Verification marker: reproduced in isolated fixture review.",
+  "expected_observations": ["Missing strict-transport-security", "Missing content-security-policy"],
+  "network_contacted": false,
+  "credentials": null,
+  "real_target": false
+}

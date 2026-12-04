@@ -1,0 +1,28 @@
+SENTINEL AI R8 DEV1 — TEST RESULTS
+Date: 2026-11-26
+
+PASS
+- Python compileall: backend and tests
+- Backend unit/integration/regression suite: 110 tests passed
+- R3/R4/R5/R6/R7 regression coverage retained
+- SQLite schema migration 8 and backup/restore validation
+- Exact project-linked asset and revoked-authorization enforcement
+- TCP service inventory local fixture integration (no application payload)
+- Safe port allowlist and bounds
+- Cloud metadata/loopback/link-local/reserved address rejection
+- Shared R5 graph service relationships
+- R6 finding/evidence correlation for exposed management ports
+- Database profile engine/port validation; no credentials stored
+- Recursive secret-key/value redaction on inventory import and review evidence
+- Windows fixed PowerShell command parser fixture; shell=False and read-only cmdlets
+- Frontend TSX syntax transpilation: 7 files, zero syntax diagnostics
+- Archive integrity: verified after packaging
+
+NOT VERIFIED / NOT AVAILABLE
+- Full `tsc --noEmit` and Vite production build: frontend node_modules and React type packages are absent. Global tsc reports missing dependencies; TSX syntax transpilation succeeds.
+- Physical Windows host execution of PowerShell audit.
+- Physical Kali Linux compatibility run.
+- Docker/Podman runtime integration, Kubernetes API/RBAC queries, AWS/Azure/GCP API integrations: readiness catalog and bounded operator-supplied inventory import only in DEV1.
+- Protocol-native SSH/FTP/SMB/NFS/RDP/LDAP/VPN/database checks; current network probe is TCP connect/TLS handshake only.
+- UDP/DNSSEC, multi-vantage segmentation, full firewall/routing verification.
+- Cloud IAM and container image vulnerability scans.

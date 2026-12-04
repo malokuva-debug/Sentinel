@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+COMMAND="${1:-status}"
+if command -v sentinel-admin >/dev/null 2>&1; then
+  exec sentinel-admin "$@"
+fi
+case "$COMMAND" in
+  install) shift; exec sudo "$ROOT/install.sh" "$@";;
+  help|-h|--help)
+    cat <<'HELP'
+SENTINEL R17.9 launcher
+  sudo ./install.sh [--profile minimal|standard|full] [--offline DIR]
+  sentinel status|start|stop|restart|logs|doctor|repair|backup
+  sudo sentinel restore BACKUP.tar.gz --confirm-restore
+  sudo sentinel upgrade
+  sudo sentinel uninstall [--purge-data --confirm-delete-data]
+HELP
+    ;;
+  *)
+    echo 'SENTINEL is not installed as a managed service.' >&2
+    echo "From the release source directory run: sudo $ROOT/install.sh" >&2
+    echo 'The production API is never started as root and the old Vite preview launcher is retired.' >&2
+    exit 1
+    ;;
+esac

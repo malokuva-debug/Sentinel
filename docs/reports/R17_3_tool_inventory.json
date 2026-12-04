@@ -1,0 +1,3435 @@
+{
+  "generated_at_utc": "2026-11-29T22:28:45.258156+00:00",
+  "environment": {
+    "system": "Linux",
+    "release": "6.18.57",
+    "machine": "x86_64",
+    "pretty_name": "Debian GNU/Linux 13 (trixie)",
+    "version_id": "13"
+  },
+  "tool_count": 67,
+  "tools": [
+    {
+      "id": "nmap",
+      "name": "Nmap",
+      "category": "recon",
+      "description": "TCP service discovery and service fingerprinting",
+      "executable": "nmap",
+      "expected_version": "7.x",
+      "package": "nmap",
+      "install_source": "Kali/Debian/Ubuntu official repository; verify package provenance",
+      "required_permissions": "unprivileged for TCP connect; raw scan features require elevated capability",
+      "dependencies": [],
+      "supported_os": [
+        "Linux"
+      ],
+      "operations": [
+        "version_check",
+        "authorized_tcp_discovery"
+      ],
+      "argument_schema": "{\"authorized_tcp_discovery\":{\"required\":[\"target\"],\"allowed\":[\"target\"],\"types\":{\"target\":\"str\"}}}",
+      "version_args": [
+        "--version"
+      ],
+      "safe_test_args": [
+        "--version"
+      ],
+      "identity_pattern": "",
+      "output_parser": "nmap_text_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 150,
+      "resource_limits": "150s; 2MiB output; top 100 TCP ports; T2; version-light; bounded retries; no shell",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": null,
+      "installed_version": null,
+      "version_exit_code": null,
+      "platform_status": "compatible",
+      "missing_dependencies": [],
+      "compatibility_status": "not_installed",
+      "safe_test": {
+        "status": "not_run",
+        "reason": "Executable missing, dependency missing, or executable identity not verified."
+      },
+      "tested": false,
+      "health_status": "missing",
+      "adapter_implementation_status": "legacy_module_adapter",
+      "adapter_notes": "R3 scanner has a fixed Nmap argument profile and text parser; live scan is not part of the safe local self-test.",
+      "available": false,
+      "last_health_check": "2026-11-29T22:28:44Z"
+    },
+    {
+      "id": "subfinder",
+      "name": "ProjectDiscovery Subfinder",
+      "category": "recon",
+      "description": "Passive subdomain enumeration",
+      "executable": "subfinder",
+      "expected_version": "2.x",
+      "package": "subfinder",
+      "install_source": "Kali/Debian/Ubuntu official repository; verify package provenance",
+      "required_permissions": "unprivileged local user",
+      "dependencies": [],
+      "supported_os": [
+        "Linux"
+      ],
+      "operations": [
+        "version_check",
+        "passive_subdomain_enumeration"
+      ],
+      "argument_schema": "{\"passive_subdomain_enumeration\":{\"required\":[\"domain\"],\"allowed\":[\"domain\"],\"types\":{\"domain\":\"str\"}}}",
+      "version_args": [
+        "--version"
+      ],
+      "safe_test_args": [
+        "--version"
+      ],
+      "identity_pattern": "",
+      "output_parser": "newline_domain_list_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 90,
+      "resource_limits": "90s; 2MiB output; max-time 3m and DNS timeout 5s; passive only",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": null,
+      "installed_version": null,
+      "version_exit_code": null,
+      "platform_status": "compatible",
+      "missing_dependencies": [],
+      "compatibility_status": "not_installed",
+      "safe_test": {
+        "status": "not_run",
+        "reason": "Executable missing, dependency missing, or executable identity not verified."
+      },
+      "tested": false,
+      "health_status": "missing",
+      "adapter_implementation_status": "legacy_module_adapter",
+      "adapter_notes": "R3 scanner has a passive subdomain command profile and result normalizer; target execution requires project scope.",
+      "available": false,
+      "last_health_check": "2026-11-29T22:28:44Z"
+    },
+    {
+      "id": "amass",
+      "name": "OWASP Amass",
+      "category": "recon",
+      "description": "Asset and subdomain intelligence",
+      "executable": "amass",
+      "expected_version": "4.x",
+      "package": "amass",
+      "install_source": "Kali/Debian/Ubuntu official repository; verify package provenance",
+      "required_permissions": "unprivileged local user",
+      "dependencies": [],
+      "supported_os": [
+        "Linux"
+      ],
+      "operations": [
+        "version_check",
+        "passive_enum"
+      ],
+      "argument_schema": "{\"passive_enum\":{\"required\":[\"domain\"],\"allowed\":[\"domain\"],\"types\":{\"domain\":\"str\"}}}",
+      "version_args": [
+        "--version"
+      ],
+      "safe_test_args": [
+        "--version"
+      ],
+      "identity_pattern": "",
+      "output_parser": "amass_json_or_text_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 5,
+      "resource_limits": "Safe diagnostic <=8s/8KiB; operation must use the module-specific bounded runner; no arbitrary shell; OS isolation is adapter-dependent",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": null,
+      "installed_version": null,
+      "version_exit_code": null,
+      "platform_status": "compatible",
+      "missing_dependencies": [],
+      "compatibility_status": "not_installed",
+      "safe_test": {
+        "status": "not_run",
+        "reason": "Executable missing, dependency missing, or executable identity not verified."
+      },
+      "tested": false,
+      "health_status": "missing",
+      "adapter_implementation_status": "discovery_only",
+      "adapter_notes": "Only executable discovery and fixed safe local diagnostics are implemented; no target operation is claimed.",
+      "available": false,
+      "last_health_check": "2026-11-29T22:28:44Z"
+    },
+    {
+      "id": "assetfinder",
+      "name": "assetfinder",
+      "category": "recon",
+      "description": "Passive domain discovery",
+      "executable": "assetfinder",
+      "expected_version": "0.x",
+      "package": null,
+      "install_source": "Official upstream release or vendor repository; manual provenance verification required",
+      "required_permissions": "unprivileged local user",
+      "dependencies": [],
+      "supported_os": [
+        "Linux"
+      ],
+      "operations": [
+        "version_check",
+        "passive_subdomain_enumeration"
+      ],
+      "argument_schema": "{\"passive_subdomain_enumeration\":{\"required\":[\"domain\"],\"allowed\":[\"domain\"],\"types\":{\"domain\":\"str\"}}}",
+      "version_args": [
+        "-h"
+      ],
+      "safe_test_args": [
+        "-h"
+      ],
+      "identity_pattern": "assetfinder|usage",
+      "output_parser": "newline_domain_list_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 5,
+      "resource_limits": "Safe diagnostic <=8s/8KiB; operation must use the module-specific bounded runner; no arbitrary shell; OS isolation is adapter-dependent",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": null,
+      "installed_version": null,
+      "version_exit_code": null,
+      "platform_status": "compatible",
+      "missing_dependencies": [],
+      "compatibility_status": "not_installed",
+      "safe_test": {
+        "status": "not_run",
+        "reason": "Executable missing, dependency missing, or executable identity not verified."
+      },
+      "tested": false,
+      "health_status": "missing",
+      "adapter_implementation_status": "discovery_only",
+      "adapter_notes": "Only executable discovery and fixed safe local diagnostics are implemented; no target operation is claimed.",
+      "available": false,
+      "last_health_check": "2026-11-29T22:28:44Z"
+    },
+    {
+      "id": "dnsx",
+      "name": "ProjectDiscovery dnsx",
+      "category": "recon",
+      "description": "DNS resolution and record observations",
+      "executable": "dnsx",
+      "expected_version": "1.x",
+      "package": "dnsx",
+      "install_source": "Kali/Debian/Ubuntu official repository; verify package provenance",
+      "required_permissions": "unprivileged local user",
+      "dependencies": [],
+      "supported_os": [
+        "Linux"
+      ],
+      "operations": [
+        "version_check",
+        "scoped_dns_query"
+      ],
+      "argument_schema": "{\"scoped_dns_query\":{\"required\":[\"domain\"],\"allowed\":[\"domain\"],\"types\":{\"domain\":\"str\"}}}",
+      "version_args": [
+        "--version"
+      ],
+      "safe_test_args": [
+        "--version"
+      ],
+      "identity_pattern": "",
+      "output_parser": "dnsx_jsonl_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 5,
+      "resource_limits": "Safe diagnostic <=8s/8KiB; operation must use the module-specific bounded runner; no arbitrary shell; OS isolation is adapter-dependent",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": null,
+      "installed_version": null,
+      "version_exit_code": null,
+      "platform_status": "compatible",
+      "missing_dependencies": [],
+      "compatibility_status": "not_installed",
+      "safe_test": {
+        "status": "not_run",
+        "reason": "Executable missing, dependency missing, or executable identity not verified."
+      },
+      "tested": false,
+      "health_status": "missing",
+      "adapter_implementation_status": "discovery_only",
+      "adapter_notes": "Only executable discovery and fixed safe local diagnostics are implemented; no target operation is claimed.",
+      "available": false,
+      "last_health_check": "2026-11-29T22:28:44Z"
+    },
+    {
+      "id": "dig",
+      "name": "ISC BIND dig",
+      "category": "recon",
+      "description": "DNS query utility",
+      "executable": "dig",
+      "expected_version": "9.x",
+      "package": "bind9-dnsutils",
+      "install_source": "Kali/Debian/Ubuntu official repository; verify package provenance",
+      "required_permissions": "unprivileged local user",
+      "dependencies": [],
+      "supported_os": [
+        "Linux"
+      ],
+      "operations": [
+        "version_check",
+        "localhost_dns_test"
+      ],
+      "argument_schema": "{\"scoped_dns_query\":{\"required\":[\"domain\"],\"allowed\":[\"domain\"],\"types\":{\"domain\":\"str\"}}}",
+      "version_args": [
+        "-v"
+      ],
+      "safe_test_args": [
+        "-v"
+      ],
+      "identity_pattern": "",
+      "output_parser": "dns_text_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 5,
+      "resource_limits": "Safe diagnostic <=8s/8KiB; operation must use the module-specific bounded runner; no arbitrary shell; OS isolation is adapter-dependent",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": null,
+      "installed_version": null,
+      "version_exit_code": null,
+      "platform_status": "compatible",
+      "missing_dependencies": [],
+      "compatibility_status": "not_installed",
+      "safe_test": {
+        "status": "not_run",
+        "reason": "Executable missing, dependency missing, or executable identity not verified."
+      },
+      "tested": false,
+      "health_status": "missing",
+      "adapter_implementation_status": "discovery_only",
+      "adapter_notes": "Only executable discovery and fixed safe local diagnostics are implemented; no target operation is claimed.",
+      "available": false,
+      "last_health_check": "2026-11-29T22:28:44Z"
+    },
+    {
+      "id": "host",
+      "name": "BIND host",
+      "category": "recon",
+      "description": "DNS lookup utility",
+      "executable": "host",
+      "expected_version": "9.x",
+      "package": "bind9-dnsutils",
+      "install_source": "Kali/Debian/Ubuntu official repository; verify package provenance",
+      "required_permissions": "unprivileged local user",
+      "dependencies": [],
+      "supported_os": [
+        "Linux"
+      ],
+      "operations": [
+        "version_check",
+        "localhost_dns_test"
+      ],
+      "argument_schema": "{\"localhost_dns_test\":{\"required\":[],\"allowed\":[],\"types\":{}}}",
+      "version_args": [
+        "-V"
+      ],
+      "safe_test_args": [
+        "-V"
+      ],
+      "identity_pattern": "",
+      "output_parser": "dns_text_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 5,
+      "resource_limits": "Safe diagnostic <=8s/8KiB; operation must use the module-specific bounded runner; no arbitrary shell; OS isolation is adapter-dependent",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": null,
+      "installed_version": null,
+      "version_exit_code": null,
+      "platform_status": "compatible",
+      "missing_dependencies": [],
+      "compatibility_status": "not_installed",
+      "safe_test": {
+        "status": "not_run",
+        "reason": "Executable missing, dependency missing, or executable identity not verified."
+      },
+      "tested": false,
+      "health_status": "missing",
+      "adapter_implementation_status": "discovery_only",
+      "adapter_notes": "Only executable discovery and fixed safe local diagnostics are implemented; no target operation is claimed.",
+      "available": false,
+      "last_health_check": "2026-11-29T22:28:44Z"
+    },
+    {
+      "id": "nslookup",
+      "name": "nslookup",
+      "category": "recon",
+      "description": "DNS lookup utility",
+      "executable": "nslookup",
+      "expected_version": "9.x",
+      "package": "dnsutils",
+      "install_source": "Kali/Debian/Ubuntu official repository; verify package provenance",
+      "required_permissions": "unprivileged local user",
+      "dependencies": [],
+      "supported_os": [
+        "Linux"
+      ],
+      "operations": [
+        "version_check",
+        "localhost_dns_test"
+      ],
+      "argument_schema": "{\"localhost_dns_test\":{\"required\":[],\"allowed\":[],\"types\":{}}}",
+      "version_args": [
+        "-version"
+      ],
+      "safe_test_args": [
+        "-version"
+      ],
+      "identity_pattern": "",
+      "output_parser": "dns_text_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 5,
+      "resource_limits": "Safe diagnostic <=8s/8KiB; operation must use the module-specific bounded runner; no arbitrary shell; OS isolation is adapter-dependent",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": null,
+      "installed_version": null,
+      "version_exit_code": null,
+      "platform_status": "compatible",
+      "missing_dependencies": [],
+      "compatibility_status": "not_installed",
+      "safe_test": {
+        "status": "not_run",
+        "reason": "Executable missing, dependency missing, or executable identity not verified."
+      },
+      "tested": false,
+      "health_status": "missing",
+      "adapter_implementation_status": "discovery_only",
+      "adapter_notes": "Only executable discovery and fixed safe local diagnostics are implemented; no target operation is claimed.",
+      "available": false,
+      "last_health_check": "2026-11-29T22:28:44Z"
+    },
+    {
+      "id": "getent",
+      "name": "GNU libc getent",
+      "category": "recon",
+      "description": "Local name service lookup",
+      "executable": "getent",
+      "expected_version": "2.x",
+      "package": "libc-bin",
+      "install_source": "Kali/Debian/Ubuntu official repository; verify package provenance",
+      "required_permissions": "unprivileged local user",
+      "dependencies": [],
+      "supported_os": [
+        "Linux"
+      ],
+      "operations": [
+        "version_check",
+        "localhost_dns_test"
+      ],
+      "argument_schema": "Fixed local diagnostic only; target operations require typed module-specific arguments",
+      "version_args": [
+        "--version"
+      ],
+      "safe_test_args": [
+        "ahosts",
+        "localhost"
+      ],
+      "identity_pattern": "getent|GNU libc",
+      "output_parser": "nss_lookup_text_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 5,
+      "resource_limits": "Safe diagnostic <=8s/8KiB; operation must use the module-specific bounded runner; no arbitrary shell; OS isolation is adapter-dependent",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": "/usr/bin/getent",
+      "installed_version": "getent (Debian GLIBC 2.41-12+deb13u3) 2.41 | Copyright (C) 2024 Free Software Foundation, Inc.",
+      "version_exit_code": 0,
+      "platform_status": "compatible",
+      "missing_dependencies": [],
+      "compatibility_status": "compatible",
+      "safe_test": {
+        "status": "passed",
+        "exit_code": 0,
+        "parsed_output": {
+          "format": "text",
+          "line_count": 6,
+          "summary": "::1 STREAM localhost ::1 DGRAM ::1 RAW 127.0.0.1 STREAM 127.0.0.1 DGRAM 127.0.0.1 RAW"
+        },
+        "output_bytes": 153
+      },
+      "tested": true,
+      "health_status": "operational_test_passed",
+      "adapter_implementation_status": "discovery_only",
+      "adapter_notes": "Only executable discovery and fixed safe local diagnostics are implemented; no target operation is claimed.",
+      "available": true,
+      "last_health_check": "2026-11-29T22:28:44Z"
+    },
+    {
+      "id": "whois",
+      "name": "WHOIS client",
+      "category": "recon",
+      "description": "WHOIS registration lookup",
+      "executable": "whois",
+      "expected_version": "5.x",
+      "package": "whois",
+      "install_source": "Kali/Debian/Ubuntu official repository; verify package provenance",
+      "required_permissions": "unprivileged local user",
+      "dependencies": [],
+      "supported_os": [
+        "Linux"
+      ],
+      "operations": [
+        "version_check",
+        "authorized_whois"
+      ],
+      "argument_schema": "{\"authorized_whois\":{\"required\":[\"domain\"],\"allowed\":[\"domain\"],\"types\":{\"domain\":\"str\"}}}",
+      "version_args": [
+        "--version"
+      ],
+      "safe_test_args": [
+        "--version"
+      ],
+      "identity_pattern": "",
+      "output_parser": "whois_record_text_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 5,
+      "resource_limits": "Safe diagnostic <=8s/8KiB; operation must use the module-specific bounded runner; no arbitrary shell; OS isolation is adapter-dependent",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": null,
+      "installed_version": null,
+      "version_exit_code": null,
+      "platform_status": "compatible",
+      "missing_dependencies": [],
+      "compatibility_status": "not_installed",
+      "safe_test": {
+        "status": "not_run",
+        "reason": "Executable missing, dependency missing, or executable identity not verified."
+      },
+      "tested": false,
+      "health_status": "missing",
+      "adapter_implementation_status": "discovery_only",
+      "adapter_notes": "Only executable discovery and fixed safe local diagnostics are implemented; no target operation is claimed.",
+      "available": false,
+      "last_health_check": "2026-11-29T22:28:44Z"
+    },
+    {
+      "id": "openssl",
+      "name": "OpenSSL",
+      "category": "recon",
+      "description": "TLS and certificate inspection utility",
+      "executable": "openssl",
+      "expected_version": "3.x",
+      "package": "openssl",
+      "install_source": "Kali/Debian/Ubuntu official repository; verify package provenance",
+      "required_permissions": "unprivileged local user",
+      "dependencies": [],
+      "supported_os": [
+        "Linux"
+      ],
+      "operations": [
+        "version_check",
+        "local_certificate_parse",
+        "authorized_tls_metadata"
+      ],
+      "argument_schema": "{\"authorized_tls_metadata\":{\"required\":[\"host\"],\"allowed\":[\"host\"],\"types\":{\"host\":\"str\"}}}",
+      "version_args": [
+        "version"
+      ],
+      "safe_test_args": [
+        "version"
+      ],
+      "identity_pattern": "",
+      "output_parser": "openssl_text_or_x509_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 5,
+      "resource_limits": "Safe diagnostic <=8s/8KiB; operation must use the module-specific bounded runner; no arbitrary shell; OS isolation is adapter-dependent",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": "/usr/bin/openssl",
+      "installed_version": "OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)",
+      "version_exit_code": 0,
+      "platform_status": "compatible",
+      "missing_dependencies": [],
+      "compatibility_status": "compatible",
+      "safe_test": {
+        "status": "passed",
+        "exit_code": 0,
+        "parsed_output": {
+          "format": "text",
+          "line_count": 1,
+          "summary": "OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)"
+        },
+        "output_bytes": 63
+      },
+      "tested": true,
+      "health_status": "operational_test_passed",
+      "adapter_implementation_status": "discovery_only",
+      "adapter_notes": "Only executable discovery and fixed safe local diagnostics are implemented; no target operation is claimed.",
+      "available": true,
+      "last_health_check": "2026-11-29T22:28:44Z"
+    },
+    {
+      "id": "whatweb",
+      "name": "WhatWeb",
+      "category": "web",
+      "description": "Low-aggression web technology fingerprinting",
+      "executable": "whatweb",
+      "expected_version": "0.6.x",
+      "package": "whatweb",
+      "install_source": "Kali/Debian/Ubuntu official repository; verify package provenance",
+      "required_permissions": "unprivileged local user",
+      "dependencies": [],
+      "supported_os": [
+        "Linux"
+      ],
+      "operations": [
+        "version_check",
+        "authorized_low_aggression_http_fingerprint"
+      ],
+      "argument_schema": "{\"authorized_low_aggression_http_fingerprint\":{\"required\":[\"url\"],\"allowed\":[\"url\"],\"types\":{\"url\":\"str\"}}}",
+      "version_args": [
+        "--version"
+      ],
+      "safe_test_args": [
+        "--version"
+      ],
+      "identity_pattern": "",
+      "output_parser": "whatweb_plugin_text_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 90,
+      "resource_limits": "90s; 2MiB output; aggression 1; authorized URL only",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": null,
+      "installed_version": null,
+      "version_exit_code": null,
+      "platform_status": "compatible",
+      "missing_dependencies": [],
+      "compatibility_status": "not_installed",
+      "safe_test": {
+        "status": "not_run",
+        "reason": "Executable missing, dependency missing, or executable identity not verified."
+      },
+      "tested": false,
+      "health_status": "missing",
+      "adapter_implementation_status": "legacy_module_adapter",
+      "adapter_notes": "R3 scanner has a low-aggression command profile and observation normalizer.",
+      "available": false,
+      "last_health_check": "2026-11-29T22:28:44Z"
+    },
+    {
+      "id": "httpx",
+      "name": "ProjectDiscovery httpx",
+      "category": "web",
+      "description": "HTTP metadata and TLS observations",
+      "executable": "httpx",
+      "expected_version": "1.x",
+      "package": "httpx-toolkit",
+      "install_source": "Kali/Debian/Ubuntu official repository; verify package provenance",
+      "required_permissions": "unprivileged local user",
+      "dependencies": [],
+      "supported_os": [
+        "Linux"
+      ],
+      "operations": [
+        "version_check",
+        "authorized_http_metadata"
+      ],
+      "argument_schema": "{\"authorized_http_metadata\":{\"required\":[\"url\"],\"allowed\":[\"url\"],\"types\":{\"url\":\"str\"}}}",
+      "version_args": [
+        "--version"
+      ],
+      "safe_test_args": [
+        "--version"
+      ],
+      "identity_pattern": "projectdiscovery|httpx version|httpx v?1\\.",
+      "output_parser": "projectdiscovery_httpx_jsonl_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 90,
+      "resource_limits": "90s; 2MiB output; rate-limited; timeout 8s; retries 0",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": "/opt/pyvenv/bin/httpx",
+      "installed_version": "Usage: httpx [OPTIONS] URL | ",
+      "version_exit_code": 2,
+      "platform_status": "compatible",
+      "missing_dependencies": [],
+      "compatibility_status": "wrong_executable_identity",
+      "safe_test": {
+        "status": "not_run",
+        "reason": "Executable missing, dependency missing, or executable identity not verified."
+      },
+      "tested": false,
+      "health_status": "wrong_executable_identity",
+      "adapter_implementation_status": "legacy_module_adapter",
+      "adapter_notes": "R3 scanner expects ProjectDiscovery httpx; executable identity must be verified because Python HTTPX installs a conflicting command name.",
+      "available": true,
+      "last_health_check": "2026-11-29T22:28:45Z"
+    },
+    {
+      "id": "wafw00f",
+      "name": "WAFW00F",
+      "category": "web",
+      "description": "Web application firewall fingerprinting",
+      "executable": "wafw00f",
+      "expected_version": "2.x",
+      "package": "wafw00f",
+      "install_source": "Kali/Debian/Ubuntu official repository; verify package provenance",
+      "required_permissions": "unprivileged local user",
+      "dependencies": [],
+      "supported_os": [
+        "Linux"
+      ],
+      "operations": [
+        "version_check",
+        "authorized_waf_fingerprint"
+      ],
+      "argument_schema": "{\"authorized_waf_fingerprint\":{\"required\":[\"url\"],\"allowed\":[\"url\"],\"types\":{\"url\":\"str\"}}}",
+      "version_args": [
+        "--version"
+      ],
+      "safe_test_args": [
+        "--version"
+      ],
+      "identity_pattern": "",
+      "output_parser": "wafw00f_text_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 90,
+      "resource_limits": "90s; 2MiB output; one explicitly authorized URL",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": null,
+      "installed_version": null,
+      "version_exit_code": null,
+      "platform_status": "compatible",
+      "missing_dependencies": [],
+      "compatibility_status": "not_installed",
+      "safe_test": {
+        "status": "not_run",
+        "reason": "Executable missing, dependency missing, or executable identity not verified."
+      },
+      "tested": false,
+      "health_status": "missing",
+      "adapter_implementation_status": "legacy_module_adapter",
+      "adapter_notes": "R3 scanner has a fixed command profile and observation normalizer.",
+      "available": false,
+      "last_health_check": "2026-11-29T22:28:44Z"
+    },
+    {
+      "id": "testssl",
+      "name": "testssl.sh",
+      "category": "web",
+      "description": "TLS configuration inspection",
+      "executable": "testssl.sh",
+      "expected_version": "3.x",
+      "package": null,
+      "install_source": "Official upstream release or vendor repository; manual provenance verification required",
+      "required_permissions": "unprivileged local user",
+      "dependencies": [],
+      "supported_os": [
+        "Linux"
+      ],
+      "operations": [
+        "version_check",
+        "authorized_tls_assessment"
+      ],
+      "argument_schema": "{\"authorized_tls_assessment\":{\"required\":[\"host\"],\"allowed\":[\"host\"],\"types\":{\"host\":\"str\"}}}",
+      "version_args": [
+        "--version"
+      ],
+      "safe_test_args": [
+        "--version"
+      ],
+      "identity_pattern": "testssl",
+      "output_parser": "testssl_text_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 180,
+      "resource_limits": "180s; 2MiB output; fast profile; authorized host only",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": null,
+      "installed_version": null,
+      "version_exit_code": null,
+      "platform_status": "compatible",
+      "missing_dependencies": [],
+      "compatibility_status": "not_installed",
+      "safe_test": {
+        "status": "not_run",
+        "reason": "Executable missing, dependency missing, or executable identity not verified."
+      },
+      "tested": false,
+      "health_status": "missing",
+      "adapter_implementation_status": "legacy_module_adapter",
+      "adapter_notes": "R3 scanner has a bounded TLS assessment profile and text parser.",
+      "available": false,
+      "last_health_check": "2026-11-29T22:28:44Z"
+    },
+    {
+      "id": "zap",
+      "name": "OWASP ZAP Baseline",
+      "category": "web",
+      "description": "Passive ZAP baseline assessment",
+      "executable": "zap-baseline.py",
+      "expected_version": "2.x",
+      "package": null,
+      "install_source": "Official upstream release or vendor repository; manual provenance verification required",
+      "required_permissions": "unprivileged; Java runtime required",
+      "dependencies": [
+        "java"
+      ],
+      "supported_os": [
+        "Linux"
+      ],
+      "operations": [
+        "version_check",
+        "authorized_passive_baseline"
+      ],
+      "argument_schema": "{\"authorized_passive_baseline\":{\"required\":[\"url\"],\"allowed\":[\"url\"],\"types\":{\"url\":\"str\"}}}",
+      "version_args": [
+        "--version"
+      ],
+      "safe_test_args": [
+        "--version"
+      ],
+      "identity_pattern": "zap|zaproxy|usage",
+      "output_parser": "zap_baseline_json_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 240,
+      "resource_limits": "240s; 2MiB output; passive baseline; no active attack rules",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": null,
+      "installed_version": null,
+      "version_exit_code": null,
+      "platform_status": "compatible",
+      "missing_dependencies": [],
+      "compatibility_status": "not_installed",
+      "safe_test": {
+        "status": "not_run",
+        "reason": "Executable missing, dependency missing, or executable identity not verified."
+      },
+      "tested": false,
+      "health_status": "missing",
+      "adapter_implementation_status": "legacy_module_adapter",
+      "adapter_notes": "R3 scanner has a passive baseline profile and JSON parser; Java is a required dependency.",
+      "available": false,
+      "last_health_check": "2026-11-29T22:28:44Z"
+    },
+    {
+      "id": "zap_cli",
+      "name": "OWASP ZAP daemon/CLI",
+      "category": "web",
+      "description": "ZAP API/daemon integration; not enabled without configured local daemon",
+      "executable": "zap.sh",
+      "expected_version": "2.x",
+      "package": null,
+      "install_source": "Official upstream release or vendor repository; manual provenance verification required",
+      "required_permissions": "unprivileged local user",
+      "dependencies": [
+        "java"
+      ],
+      "supported_os": [
+        "Linux"
+      ],
+      "operations": [
+        "version_check",
+        "configured_local_daemon_health"
+      ],
+      "argument_schema": "Fixed local diagnostic only; target operations require typed module-specific arguments",
+      "version_args": [
+        "-version"
+      ],
+      "safe_test_args": [
+        "-version"
+      ],
+      "identity_pattern": "zap|zaproxy",
+      "output_parser": "zap_api_json_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 5,
+      "resource_limits": "Safe diagnostic <=8s/8KiB; operation must use the module-specific bounded runner; no arbitrary shell; OS isolation is adapter-dependent",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": null,
+      "installed_version": null,
+      "version_exit_code": null,
+      "platform_status": "compatible",
+      "missing_dependencies": [],
+      "compatibility_status": "not_installed",
+      "safe_test": {
+        "status": "not_run",
+        "reason": "Executable missing, dependency missing, or executable identity not verified."
+      },
+      "tested": false,
+      "health_status": "missing",
+      "adapter_implementation_status": "discovery_only",
+      "adapter_notes": "Only executable discovery and fixed safe local diagnostics are implemented; no target operation is claimed.",
+      "available": false,
+      "last_health_check": "2026-11-29T22:28:44Z"
+    },
+    {
+      "id": "mitmproxy",
+      "name": "mitmproxy",
+      "category": "web",
+      "description": "Explicitly configured proxy capture/analysis",
+      "executable": "mitmdump",
+      "expected_version": "10.x+",
+      "package": "mitmproxy",
+      "install_source": "Kali/Debian/Ubuntu official repository; verify package provenance",
+      "required_permissions": "unprivileged local user",
+      "dependencies": [],
+      "supported_os": [
+        "Linux"
+      ],
+      "operations": [
+        "version_check",
+        "local_addon_validation"
+      ],
+      "argument_schema": "No transparent interception; explicit local proxy configuration and project approval required",
+      "version_args": [
+        "--version"
+      ],
+      "safe_test_args": [
+        "--version"
+      ],
+      "identity_pattern": "",
+      "output_parser": "mitmproxy_event_json_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 180,
+      "resource_limits": "180s; 2MiB diagnostic output; explicit loopback bind; no transparent mode",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": null,
+      "installed_version": null,
+      "version_exit_code": null,
+      "platform_status": "compatible",
+      "missing_dependencies": [],
+      "compatibility_status": "not_installed",
+      "safe_test": {
+        "status": "not_run",
+        "reason": "Executable missing, dependency missing, or executable identity not verified."
+      },
+      "tested": false,
+      "health_status": "missing",
+      "adapter_implementation_status": "addon_only",
+      "adapter_notes": "A local addon source file exists; managed proxy lifecycle, certificate setup and browser integration are not implemented.",
+      "available": false,
+      "last_health_check": "2026-11-29T22:28:44Z"
+    },
+    {
+      "id": "nuclei",
+      "name": "Nuclei",
+      "category": "web",
+      "description": "Reviewed non-intrusive template checks",
+      "executable": "nuclei",
+      "expected_version": "3.x",
+      "package": "nuclei",
+      "install_source": "Kali/Debian/Ubuntu official repository; verify package provenance",
+      "required_permissions": "unprivileged local user",
+      "dependencies": [],
+      "supported_os": [
+        "Linux"
+      ],
+      "operations": [
+        "version_check",
+        "curated_template_scan"
+      ],
+      "argument_schema": "{\"curated_template_scan\":{\"required\":[\"url\"],\"allowed\":[\"url\"],\"types\":{\"url\":\"str\"}}}",
+      "version_args": [
+        "--version"
+      ],
+      "safe_test_args": [
+        "--version"
+      ],
+      "identity_pattern": "",
+      "output_parser": "nuclei_jsonl_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 240,
+      "resource_limits": "240s; 2MiB output; concurrency 1; rate capped; curated local templates; no interactsh",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": null,
+      "installed_version": null,
+      "version_exit_code": null,
+      "platform_status": "compatible",
+      "missing_dependencies": [],
+      "compatibility_status": "not_installed",
+      "safe_test": {
+        "status": "not_run",
+        "reason": "Executable missing, dependency missing, or executable identity not verified."
+      },
+      "tested": false,
+      "health_status": "missing",
+      "adapter_implementation_status": "legacy_module_adapter",
+      "adapter_notes": "R3 scanner uses the reviewed local template directory, fixed rate/timeout flags and JSONL parser.",
+      "available": false,
+      "last_health_check": "2026-11-29T22:28:44Z"
+    },
+    {
+      "id": "nikto",
+      "name": "Nikto",
+      "category": "web",
+      "description": "HTTP server security checks",
+      "executable": "nikto",
+      "expected_version": "2.x",
+      "package": "nikto",
+      "install_source": "Kali/Debian/Ubuntu official repository; verify package provenance",
+      "required_permissions": "unprivileged local user",
+      "dependencies": [],
+      "supported_os": [
+        "Linux"
+      ],
+      "operations": [
+        "version_check",
+        "authorized_http_assessment"
+      ],
+      "argument_schema": "{\"authorized_http_assessment\":{\"required\":[\"url\"],\"allowed\":[\"url\"],\"types\":{\"url\":\"str\"}}}",
+      "version_args": [
+        "--version"
+      ],
+      "safe_test_args": [
+        "--version"
+      ],
+      "identity_pattern": "",
+      "output_parser": "nikto_text_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 5,
+      "resource_limits": "Safe diagnostic <=8s/8KiB; operation must use the module-specific bounded runner; no arbitrary shell; OS isolation is adapter-dependent",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": null,
+      "installed_version": null,
+      "version_exit_code": null,
+      "platform_status": "compatible",
+      "missing_dependencies": [],
+      "compatibility_status": "not_installed",
+      "safe_test": {
+        "status": "not_run",
+        "reason": "Executable missing, dependency missing, or executable identity not verified."
+      },
+      "tested": false,
+      "health_status": "missing",
+      "adapter_implementation_status": "command_builder_only",
+      "adapter_notes": "R6 command builder/parser exists; no live target run is performed by this registry.",
+      "available": false,
+      "last_health_check": "2026-11-29T22:28:44Z"
+    },
+    {
+      "id": "osv_scanner",
+      "name": "OSV-Scanner",
+      "category": "vulnerability",
+      "description": "Local dependency lockfile vulnerability analysis",
+      "executable": "osv-scanner",
+      "expected_version": "1.x",
+      "package": "osv-scanner",
+      "install_source": "Kali/Debian/Ubuntu official repository; verify package provenance",
+      "required_permissions": "unprivileged local user",
+      "dependencies": [],
+      "supported_os": [
+        "Linux"
+      ],
+      "operations": [
+        "version_check",
+        "local_lockfile_scan"
+      ],
+      "argument_schema": "{\"local_lockfile_scan\":{\"required\":[\"path\"],\"allowed\":[\"path\"],\"types\":{\"path\":\"str\"}}}",
+      "version_args": [
+        "--version"
+      ],
+      "safe_test_args": [
+        "--version"
+      ],
+      "identity_pattern": "",
+      "output_parser": "osv_scanner_json_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 180,
+      "resource_limits": "180s; 2MiB output; exact approved local lockfile; no shell",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": null,
+      "installed_version": null,
+      "version_exit_code": null,
+      "platform_status": "compatible",
+      "missing_dependencies": [],
+      "compatibility_status": "not_installed",
+      "safe_test": {
+        "status": "not_run",
+        "reason": "Executable missing, dependency missing, or executable identity not verified."
+      },
+      "tested": false,
+      "health_status": "missing",
+      "adapter_implementation_status": "unified_execution_adapter",
+      "adapter_notes": "R6 parser and R17.2 unified local lockfile scan adapter; safe self-test is version-only.",
+      "available": false,
+      "last_health_check": "2026-11-29T22:28:44Z"
+    },
+    {
+      "id": "trivy",
+      "name": "Trivy",
+      "category": "vulnerability",
+      "description": "Filesystem, dependency and configuration scanning",
+      "executable": "trivy",
+      "expected_version": "0.x",
+      "package": "trivy",
+      "install_source": "Kali/Debian/Ubuntu official repository; verify package provenance",
+      "required_permissions": "unprivileged local user",
+      "dependencies": [],
+      "supported_os": [
+        "Linux"
+      ],
+      "operations": [
+        "version_check",
+        "local_filesystem_scan"
+      ],
+      "argument_schema": "{\"local_filesystem_scan\":{\"required\":[\"path\"],\"allowed\":[\"path\"],\"types\":{\"path\":\"str\"}}}",
+      "version_args": [
+        "--version"
+      ],
+      "safe_test_args": [
+        "--version"
+      ],
+      "identity_pattern": "",
+      "output_parser": "trivy_json_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 180,
+      "resource_limits": "180s; 2MiB output; exact approved local workspace; filesystem scanners only",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": null,
+      "installed_version": null,
+      "version_exit_code": null,
+      "platform_status": "compatible",
+      "missing_dependencies": [],
+      "compatibility_status": "not_installed",
+      "safe_test": {
+        "status": "not_run",
+        "reason": "Executable missing, dependency missing, or executable identity not verified."
+      },
+      "tested": false,
+      "health_status": "missing",
+      "adapter_implementation_status": "unified_execution_adapter",
+      "adapter_notes": "R6 parser and R17.2 unified local filesystem/dependency scan adapter; safe self-test is version-only.",
+      "available": false,
+      "last_health_check": "2026-11-29T22:28:44Z"
+    },
+    {
+      "id": "grype",
+      "name": "Grype",
+      "category": "vulnerability",
+      "description": "Local SBOM/package vulnerability matching",
+      "executable": "grype",
+      "expected_version": "0.x",
+      "package": "grype",
+      "install_source": "Kali/Debian/Ubuntu official repository; verify package provenance",
+      "required_permissions": "unprivileged local user",
+      "dependencies": [],
+      "supported_os": [
+        "Linux"
+      ],
+      "operations": [
+        "version_check",
+        "local_sbom_scan"
+      ],
+      "argument_schema": "{\"local_sbom_scan\":{\"required\":[\"path\"],\"allowed\":[\"path\"],\"types\":{\"path\":\"str\"}}}",
+      "version_args": [
+        "--version"
+      ],
+      "safe_test_args": [
+        "--version"
+      ],
+      "identity_pattern": "",
+      "output_parser": "grype_json_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 5,
+      "resource_limits": "Safe diagnostic <=8s/8KiB; operation must use the module-specific bounded runner; no arbitrary shell; OS isolation is adapter-dependent",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": null,
+      "installed_version": null,
+      "version_exit_code": null,
+      "platform_status": "compatible",
+      "missing_dependencies": [],
+      "compatibility_status": "not_installed",
+      "safe_test": {
+        "status": "not_run",
+        "reason": "Executable missing, dependency missing, or executable identity not verified."
+      },
+      "tested": false,
+      "health_status": "missing",
+      "adapter_implementation_status": "discovery_only",
+      "adapter_notes": "Only executable discovery and fixed safe local diagnostics are implemented; no target operation is claimed.",
+      "available": false,
+      "last_health_check": "2026-11-29T22:28:44Z"
+    },
+    {
+      "id": "syft",
+      "name": "Syft",
+      "category": "supply_chain",
+      "description": "Local SBOM generation",
+      "executable": "syft",
+      "expected_version": "1.x",
+      "package": "syft",
+      "install_source": "Kali/Debian/Ubuntu official repository; verify package provenance",
+      "required_permissions": "unprivileged local user",
+      "dependencies": [],
+      "supported_os": [
+        "Linux"
+      ],
+      "operations": [
+        "version_check",
+        "local_sbom_generation"
+      ],
+      "argument_schema": "{\"local_sbom_generation\":{\"required\":[\"path\"],\"allowed\":[\"path\"],\"types\":{\"path\":\"str\"}}}",
+      "version_args": [
+        "--version"
+      ],
+      "safe_test_args": [
+        "--version"
+      ],
+      "identity_pattern": "",
+      "output_parser": "cyclonedx_or_spdx_json_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 5,
+      "resource_limits": "Safe diagnostic <=8s/8KiB; operation must use the module-specific bounded runner; no arbitrary shell; OS isolation is adapter-dependent",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": null,
+      "installed_version": null,
+      "version_exit_code": null,
+      "platform_status": "compatible",
+      "missing_dependencies": [],
+      "compatibility_status": "not_installed",
+      "safe_test": {
+        "status": "not_run",
+        "reason": "Executable missing, dependency missing, or executable identity not verified."
+      },
+      "tested": false,
+      "health_status": "missing",
+      "adapter_implementation_status": "discovery_only",
+      "adapter_notes": "Only executable discovery and fixed safe local diagnostics are implemented; no target operation is claimed.",
+      "available": false,
+      "last_health_check": "2026-11-29T22:28:44Z"
+    },
+    {
+      "id": "gitleaks",
+      "name": "Gitleaks",
+      "category": "code_security",
+      "description": "Local repository secret scanning with redacted findings",
+      "executable": "gitleaks",
+      "expected_version": "8.x",
+      "package": "gitleaks",
+      "install_source": "Kali/Debian/Ubuntu official repository; verify package provenance",
+      "required_permissions": "unprivileged local user",
+      "dependencies": [],
+      "supported_os": [
+        "Linux"
+      ],
+      "operations": [
+        "version_check",
+        "local_repository_scan"
+      ],
+      "argument_schema": "{\"local_repository_scan\":{\"required\":[\"path\"],\"allowed\":[\"path\"],\"types\":{\"path\":\"str\"}}}",
+      "version_args": [
+        "--version"
+      ],
+      "safe_test_args": [
+        "--version"
+      ],
+      "identity_pattern": "",
+      "output_parser": "gitleaks_json_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 5,
+      "resource_limits": "Safe diagnostic <=8s/8KiB; operation must use the module-specific bounded runner; no arbitrary shell; OS isolation is adapter-dependent",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": null,
+      "installed_version": null,
+      "version_exit_code": null,
+      "platform_status": "compatible",
+      "missing_dependencies": [],
+      "compatibility_status": "not_installed",
+      "safe_test": {
+        "status": "not_run",
+        "reason": "Executable missing, dependency missing, or executable identity not verified."
+      },
+      "tested": false,
+      "health_status": "missing",
+      "adapter_implementation_status": "built_in_static_analysis",
+      "adapter_notes": "R12 has its own bounded secret-pattern scanner; Gitleaks executable is not wired to R12 execution.",
+      "available": false,
+      "last_health_check": "2026-11-29T22:28:44Z"
+    },
+    {
+      "id": "semgrep",
+      "name": "Semgrep",
+      "category": "code_security",
+      "description": "Static application security testing",
+      "executable": "semgrep",
+      "expected_version": "1.x",
+      "package": "semgrep",
+      "install_source": "Kali/Debian/Ubuntu official repository; verify package provenance",
+      "required_permissions": "unprivileged local user",
+      "dependencies": [],
+      "supported_os": [
+        "Linux"
+      ],
+      "operations": [
+        "version_check",
+        "local_sast_scan"
+      ],
+      "argument_schema": "{\"local_sast_scan\":{\"required\":[\"path\"],\"allowed\":[\"path\"],\"types\":{\"path\":\"str\"}}}",
+      "version_args": [
+        "--version"
+      ],
+      "safe_test_args": [
+        "--version"
+      ],
+      "identity_pattern": "",
+      "output_parser": "semgrep_json_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 5,
+      "resource_limits": "Safe diagnostic <=8s/8KiB; operation must use the module-specific bounded runner; no arbitrary shell; OS isolation is adapter-dependent",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": null,
+      "installed_version": null,
+      "version_exit_code": null,
+      "platform_status": "compatible",
+      "missing_dependencies": [],
+      "compatibility_status": "not_installed",
+      "safe_test": {
+        "status": "not_run",
+        "reason": "Executable missing, dependency missing, or executable identity not verified."
+      },
+      "tested": false,
+      "health_status": "missing",
+      "adapter_implementation_status": "built_in_static_analysis",
+      "adapter_notes": "R12 has built-in source rules; Semgrep executable is not wired to R12 execution.",
+      "available": false,
+      "last_health_check": "2026-11-29T22:28:44Z"
+    },
+    {
+      "id": "checkov",
+      "name": "Checkov",
+      "category": "code_security",
+      "description": "Infrastructure-as-code static checks",
+      "executable": "checkov",
+      "expected_version": "3.x",
+      "package": "checkov",
+      "install_source": "Kali/Debian/Ubuntu official repository; verify package provenance",
+      "required_permissions": "unprivileged local user",
+      "dependencies": [],
+      "supported_os": [
+        "Linux"
+      ],
+      "operations": [
+        "version_check",
+        "local_iac_scan"
+      ],
+      "argument_schema": "{\"local_iac_scan\":{\"required\":[\"path\"],\"allowed\":[\"path\"],\"types\":{\"path\":\"str\"}}}",
+      "version_args": [
+        "--version"
+      ],
+      "safe_test_args": [
+        "--version"
+      ],
+      "identity_pattern": "",
+      "output_parser": "checkov_json_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 5,
+      "resource_limits": "Safe diagnostic <=8s/8KiB; operation must use the module-specific bounded runner; no arbitrary shell; OS isolation is adapter-dependent",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": null,
+      "installed_version": null,
+      "version_exit_code": null,
+      "platform_status": "compatible",
+      "missing_dependencies": [],
+      "compatibility_status": "not_installed",
+      "safe_test": {
+        "status": "not_run",
+        "reason": "Executable missing, dependency missing, or executable identity not verified."
+      },
+      "tested": false,
+      "health_status": "missing",
+      "adapter_implementation_status": "built_in_static_analysis",
+      "adapter_notes": "R12 has built-in manifest/configuration checks; Checkov executable is not wired to R12 execution.",
+      "available": false,
+      "last_health_check": "2026-11-29T22:28:44Z"
+    },
+    {
+      "id": "gvm_cli",
+      "name": "Greenbone gvm-cli",
+      "category": "vulnerability",
+      "description": "Greenbone management protocol client",
+      "executable": "gvm-cli",
+      "expected_version": "22.x+",
+      "package": "gvm-tools",
+      "install_source": "Kali/Debian/Ubuntu official repository; verify package provenance",
+      "required_permissions": "configured local GVM socket; separate reviewer approval",
+      "dependencies": [],
+      "supported_os": [
+        "Linux"
+      ],
+      "operations": [
+        "version_check",
+        "configured_exact_asset_task"
+      ],
+      "argument_schema": "{\"configured_exact_asset_task\":{\"required\":[\"target\"],\"allowed\":[\"target\"],\"types\":{\"target\":\"str\"}}}",
+      "version_args": [
+        "--version"
+      ],
+      "safe_test_args": [
+        "--version"
+      ],
+      "identity_pattern": "",
+      "output_parser": "greenbone_gmp_xml_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 300,
+      "resource_limits": "300s; 8MiB XML cap; exact pre-created single-asset task only",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": null,
+      "installed_version": null,
+      "version_exit_code": null,
+      "platform_status": "compatible",
+      "missing_dependencies": [],
+      "compatibility_status": "not_installed",
+      "safe_test": {
+        "status": "not_run",
+        "reason": "Executable missing, dependency missing, or executable identity not verified."
+      },
+      "tested": false,
+      "health_status": "missing",
+      "adapter_implementation_status": "command_builder_only",
+      "adapter_notes": "R6 has an exact-host pre-created-task builder and GMP parser; live Greenbone server/socket is not configured or tested.",
+      "available": false,
+      "last_health_check": "2026-11-29T22:28:44Z"
+    },
+    {
+      "id": "lynis",
+      "name": "Lynis",
+      "category": "infrastructure",
+      "description": "Local host security audit",
+      "executable": "lynis",
+      "expected_version": "3.x",
+      "package": "lynis",
+      "install_source": "Kali/Debian/Ubuntu official repository; verify package provenance",
+      "required_permissions": "unprivileged partial audit; root-only checks unavailable",
+      "dependencies": [],
+      "supported_os": [
+        "Linux"
+      ],
+      "operations": [
+        "version_check",
+        "authorized_local_host_audit"
+      ],
+      "argument_schema": "Fixed local diagnostic only; target operations require typed module-specific arguments",
+      "version_args": [
+        "--version"
+      ],
+      "safe_test_args": [
+        "--version"
+      ],
+      "identity_pattern": "",
+      "output_parser": "lynis_report_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 5,
+      "resource_limits": "Safe diagnostic <=8s/8KiB; operation must use the module-specific bounded runner; no arbitrary shell; OS isolation is adapter-dependent",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": null,
+      "installed_version": null,
+      "version_exit_code": null,
+      "platform_status": "compatible",
+      "missing_dependencies": [],
+      "compatibility_status": "not_installed",
+      "safe_test": {
+        "status": "not_run",
+        "reason": "Executable missing, dependency missing, or executable identity not verified."
+      },
+      "tested": false,
+      "health_status": "missing",
+      "adapter_implementation_status": "command_builder_only",
+      "adapter_notes": "R6 catalog explicitly disables host-wide Lynis execution in the current release.",
+      "available": false,
+      "last_health_check": "2026-11-29T22:28:44Z"
+    },
+    {
+      "id": "docker",
+      "name": "Docker CLI",
+      "category": "infrastructure",
+      "description": "Container runtime client inventory",
+      "executable": "docker",
+      "expected_version": "20.x+",
+      "package": "docker.io",
+      "install_source": "Kali/Debian/Ubuntu official repository; verify package provenance",
+      "required_permissions": "docker socket access is effectively root; never grant by default",
+      "dependencies": [],
+      "supported_os": [
+        "Linux"
+      ],
+      "operations": [
+        "version_check",
+        "read_only_daemon_inventory"
+      ],
+      "argument_schema": "{\"read_only_daemon_inventory\":{\"required\":[\"connection_ref\"],\"allowed\":[\"connection_ref\"],\"types\":{\"connection_ref\":\"str\"}}}",
+      "version_args": [
+        "--version"
+      ],
+      "safe_test_args": [
+        "--version"
+      ],
+      "identity_pattern": "",
+      "output_parser": "docker_client_json_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 5,
+      "resource_limits": "Safe diagnostic <=8s/8KiB; operation must use the module-specific bounded runner; no arbitrary shell; OS isolation is adapter-dependent",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": null,
+      "installed_version": null,
+      "version_exit_code": null,
+      "platform_status": "compatible",
+      "missing_dependencies": [],
+      "compatibility_status": "not_installed",
+      "safe_test": {
+        "status": "not_run",
+        "reason": "Executable missing, dependency missing, or executable identity not verified."
+      },
+      "tested": false,
+      "health_status": "missing",
+      "adapter_implementation_status": "readiness_catalog_only",
+      "adapter_notes": "R8 describes read-only Docker inventory requirements; daemon integration is not implemented.",
+      "available": false,
+      "last_health_check": "2026-11-29T22:28:44Z"
+    },
+    {
+      "id": "podman",
+      "name": "Podman",
+      "category": "infrastructure",
+      "description": "Daemonless container runtime inventory",
+      "executable": "podman",
+      "expected_version": "4.x+",
+      "package": "podman",
+      "install_source": "Kali/Debian/Ubuntu official repository; verify package provenance",
+      "required_permissions": "unprivileged local user",
+      "dependencies": [],
+      "supported_os": [
+        "Linux"
+      ],
+      "operations": [
+        "version_check",
+        "read_only_local_inventory"
+      ],
+      "argument_schema": "{\"read_only_local_inventory\":{\"required\":[],\"allowed\":[],\"types\":{}}}",
+      "version_args": [
+        "--version"
+      ],
+      "safe_test_args": [
+        "--version"
+      ],
+      "identity_pattern": "",
+      "output_parser": "podman_json_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 5,
+      "resource_limits": "Safe diagnostic <=8s/8KiB; operation must use the module-specific bounded runner; no arbitrary shell; OS isolation is adapter-dependent",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": null,
+      "installed_version": null,
+      "version_exit_code": null,
+      "platform_status": "compatible",
+      "missing_dependencies": [],
+      "compatibility_status": "not_installed",
+      "safe_test": {
+        "status": "not_run",
+        "reason": "Executable missing, dependency missing, or executable identity not verified."
+      },
+      "tested": false,
+      "health_status": "missing",
+      "adapter_implementation_status": "readiness_catalog_only",
+      "adapter_notes": "R8 describes Podman readiness; live runtime integration is not implemented.",
+      "available": false,
+      "last_health_check": "2026-11-29T22:28:44Z"
+    },
+    {
+      "id": "kubectl",
+      "name": "Kubernetes kubectl",
+      "category": "infrastructure",
+      "description": "Kubernetes context and read-only inventory",
+      "executable": "kubectl",
+      "expected_version": "1.x",
+      "package": "kubernetes-client",
+      "install_source": "Kali/Debian/Ubuntu official repository; verify package provenance",
+      "required_permissions": "reviewed kubeconfig; project-bound read-only RBAC",
+      "dependencies": [],
+      "supported_os": [
+        "Linux"
+      ],
+      "operations": [
+        "version_check",
+        "read_only_context_inventory"
+      ],
+      "argument_schema": "{\"read_only_context_inventory\":{\"required\":[\"context_ref\"],\"allowed\":[\"context_ref\"],\"types\":{\"context_ref\":\"str\"}}}",
+      "version_args": [
+        "version",
+        "--client",
+        "-o=json"
+      ],
+      "safe_test_args": [
+        "version",
+        "--client",
+        "-o=json"
+      ],
+      "identity_pattern": "",
+      "output_parser": "kubernetes_json_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 5,
+      "resource_limits": "Safe diagnostic <=8s/8KiB; operation must use the module-specific bounded runner; no arbitrary shell; OS isolation is adapter-dependent",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": null,
+      "installed_version": null,
+      "version_exit_code": null,
+      "platform_status": "compatible",
+      "missing_dependencies": [],
+      "compatibility_status": "not_installed",
+      "safe_test": {
+        "status": "not_run",
+        "reason": "Executable missing, dependency missing, or executable identity not verified."
+      },
+      "tested": false,
+      "health_status": "missing",
+      "adapter_implementation_status": "readiness_catalog_only",
+      "adapter_notes": "R8 describes Kubernetes readiness; no cluster context is contacted by safe test.",
+      "available": false,
+      "last_health_check": "2026-11-29T22:28:44Z"
+    },
+    {
+      "id": "helm",
+      "name": "Helm",
+      "category": "infrastructure",
+      "description": "Kubernetes package metadata",
+      "executable": "helm",
+      "expected_version": "3.x",
+      "package": "helm",
+      "install_source": "Kali/Debian/Ubuntu official repository; verify package provenance",
+      "required_permissions": "unprivileged local user",
+      "dependencies": [],
+      "supported_os": [
+        "Linux"
+      ],
+      "operations": [
+        "version_check",
+        "local_chart_inspection"
+      ],
+      "argument_schema": "Fixed local diagnostic only; target operations require typed module-specific arguments",
+      "version_args": [
+        "--version"
+      ],
+      "safe_test_args": [
+        "--version"
+      ],
+      "identity_pattern": "",
+      "output_parser": "helm_yaml_or_json_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 5,
+      "resource_limits": "Safe diagnostic <=8s/8KiB; operation must use the module-specific bounded runner; no arbitrary shell; OS isolation is adapter-dependent",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": null,
+      "installed_version": null,
+      "version_exit_code": null,
+      "platform_status": "compatible",
+      "missing_dependencies": [],
+      "compatibility_status": "not_installed",
+      "safe_test": {
+        "status": "not_run",
+        "reason": "Executable missing, dependency missing, or executable identity not verified."
+      },
+      "tested": false,
+      "health_status": "missing",
+      "adapter_implementation_status": "discovery_only",
+      "adapter_notes": "Only executable discovery and fixed safe local diagnostics are implemented; no target operation is claimed.",
+      "available": false,
+      "last_health_check": "2026-11-29T22:28:44Z"
+    },
+    {
+      "id": "systemctl",
+      "name": "systemd systemctl",
+      "category": "infrastructure",
+      "description": "Local Linux service inventory",
+      "executable": "systemctl",
+      "expected_version": "252.x+",
+      "package": "systemd",
+      "install_source": "Kali/Debian/Ubuntu official repository; verify package provenance",
+      "required_permissions": "unprivileged local user",
+      "dependencies": [],
+      "supported_os": [
+        "Linux"
+      ],
+      "operations": [
+        "version_check",
+        "read_only_service_inventory"
+      ],
+      "argument_schema": "Fixed local diagnostic only; target operations require typed module-specific arguments",
+      "version_args": [
+        "--version"
+      ],
+      "safe_test_args": [
+        "--version"
+      ],
+      "identity_pattern": "",
+      "output_parser": "systemd_service_list_text_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 5,
+      "resource_limits": "Safe diagnostic <=8s/8KiB; operation must use the module-specific bounded runner; no arbitrary shell; OS isolation is adapter-dependent",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": "/usr/bin/systemctl",
+      "installed_version": "systemd 257 (257.9-1~deb13u1) | +PAM +AUDIT +SELINUX +APPARMOR +IMA +IPE +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +IPTC +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAME",
+      "version_exit_code": 0,
+      "platform_status": "compatible",
+      "missing_dependencies": [],
+      "compatibility_status": "compatible",
+      "safe_test": {
+        "status": "passed",
+        "exit_code": 0,
+        "parsed_output": {
+          "format": "text",
+          "line_count": 2,
+          "summary": "systemd 257 (257.9-1~deb13u1) +PAM +AUDIT +SELINUX +APPARMOR +IMA +IPE +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +IPTC +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWO"
+        },
+        "output_bytes": 347
+      },
+      "tested": true,
+      "health_status": "operational_test_passed",
+      "adapter_implementation_status": "discovery_only",
+      "adapter_notes": "Only executable discovery and fixed safe local diagnostics are implemented; no target operation is claimed.",
+      "available": true,
+      "last_health_check": "2026-11-29T22:28:44Z"
+    },
+    {
+      "id": "dpkg_query",
+      "name": "dpkg-query",
+      "category": "infrastructure",
+      "description": "Local Debian package inventory",
+      "executable": "dpkg-query",
+      "expected_version": "1.x",
+      "package": "dpkg",
+      "install_source": "Kali/Debian/Ubuntu official repository; verify package provenance",
+      "required_permissions": "unprivileged local user",
+      "dependencies": [],
+      "supported_os": [
+        "Linux"
+      ],
+      "operations": [
+        "version_check",
+        "read_only_package_inventory"
+      ],
+      "argument_schema": "Fixed local diagnostic only; target operations require typed module-specific arguments",
+      "version_args": [
+        "--version"
+      ],
+      "safe_test_args": [
+        "--version"
+      ],
+      "identity_pattern": "",
+      "output_parser": "dpkg_package_list_text_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 5,
+      "resource_limits": "Safe diagnostic <=8s/8KiB; operation must use the module-specific bounded runner; no arbitrary shell; OS isolation is adapter-dependent",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": "/usr/bin/dpkg-query",
+      "installed_version": "Debian dpkg-query package management program query tool version 1.22.22 (amd64). | This is free software; see the GNU General Public License version 2 or",
+      "version_exit_code": 0,
+      "platform_status": "compatible",
+      "missing_dependencies": [],
+      "compatibility_status": "compatible",
+      "safe_test": {
+        "status": "passed",
+        "exit_code": 0,
+        "parsed_output": {
+          "format": "text",
+          "line_count": 3,
+          "summary": "Debian dpkg-query package management program query tool version 1.22.22 (amd64). This is free software; see the GNU General Public License version 2 or later for copying conditions. There is NO warranty."
+        },
+        "output_bytes": 204
+      },
+      "tested": true,
+      "health_status": "operational_test_passed",
+      "adapter_implementation_status": "discovery_only",
+      "adapter_notes": "Only executable discovery and fixed safe local diagnostics are implemented; no target operation is claimed.",
+      "available": true,
+      "last_health_check": "2026-11-29T22:28:44Z"
+    },
+    {
+      "id": "rpm",
+      "name": "RPM",
+      "category": "infrastructure",
+      "description": "Local RPM package inventory",
+      "executable": "rpm",
+      "expected_version": "4.x",
+      "package": "rpm",
+      "install_source": "Kali/Debian/Ubuntu official repository; verify package provenance",
+      "required_permissions": "unprivileged local user",
+      "dependencies": [],
+      "supported_os": [
+        "Linux"
+      ],
+      "operations": [
+        "version_check",
+        "read_only_package_inventory"
+      ],
+      "argument_schema": "Fixed local diagnostic only; target operations require typed module-specific arguments",
+      "version_args": [
+        "--version"
+      ],
+      "safe_test_args": [
+        "--version"
+      ],
+      "identity_pattern": "",
+      "output_parser": "rpm_package_list_text_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 5,
+      "resource_limits": "Safe diagnostic <=8s/8KiB; operation must use the module-specific bounded runner; no arbitrary shell; OS isolation is adapter-dependent",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": null,
+      "installed_version": null,
+      "version_exit_code": null,
+      "platform_status": "compatible",
+      "missing_dependencies": [],
+      "compatibility_status": "not_installed",
+      "safe_test": {
+        "status": "not_run",
+        "reason": "Executable missing, dependency missing, or executable identity not verified."
+      },
+      "tested": false,
+      "health_status": "missing",
+      "adapter_implementation_status": "discovery_only",
+      "adapter_notes": "Only executable discovery and fixed safe local diagnostics are implemented; no target operation is claimed.",
+      "available": false,
+      "last_health_check": "2026-11-29T22:28:44Z"
+    },
+    {
+      "id": "ufw",
+      "name": "Uncomplicated Firewall",
+      "category": "infrastructure",
+      "description": "Read-only local firewall status",
+      "executable": "ufw",
+      "expected_version": "0.x",
+      "package": "ufw",
+      "install_source": "Kali/Debian/Ubuntu official repository; verify package provenance",
+      "required_permissions": "unprivileged local user",
+      "dependencies": [],
+      "supported_os": [
+        "Linux"
+      ],
+      "operations": [
+        "version_check",
+        "read_only_firewall_status"
+      ],
+      "argument_schema": "Fixed local diagnostic only; target operations require typed module-specific arguments",
+      "version_args": [
+        "--version"
+      ],
+      "safe_test_args": [
+        "--version"
+      ],
+      "identity_pattern": "",
+      "output_parser": "ufw_status_text_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 5,
+      "resource_limits": "Safe diagnostic <=8s/8KiB; operation must use the module-specific bounded runner; no arbitrary shell; OS isolation is adapter-dependent",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": null,
+      "installed_version": null,
+      "version_exit_code": null,
+      "platform_status": "compatible",
+      "missing_dependencies": [],
+      "compatibility_status": "not_installed",
+      "safe_test": {
+        "status": "not_run",
+        "reason": "Executable missing, dependency missing, or executable identity not verified."
+      },
+      "tested": false,
+      "health_status": "missing",
+      "adapter_implementation_status": "discovery_only",
+      "adapter_notes": "Only executable discovery and fixed safe local diagnostics are implemented; no target operation is claimed.",
+      "available": false,
+      "last_health_check": "2026-11-29T22:28:44Z"
+    },
+    {
+      "id": "firewall_cmd",
+      "name": "firewalld firewall-cmd",
+      "category": "infrastructure",
+      "description": "Read-only local firewalld status",
+      "executable": "firewall-cmd",
+      "expected_version": "1.x",
+      "package": "firewalld",
+      "install_source": "Kali/Debian/Ubuntu official repository; verify package provenance",
+      "required_permissions": "unprivileged local user",
+      "dependencies": [],
+      "supported_os": [
+        "Linux"
+      ],
+      "operations": [
+        "version_check",
+        "read_only_firewall_status"
+      ],
+      "argument_schema": "Fixed local diagnostic only; target operations require typed module-specific arguments",
+      "version_args": [
+        "--version"
+      ],
+      "safe_test_args": [
+        "--version"
+      ],
+      "identity_pattern": "",
+      "output_parser": "firewalld_status_text_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 5,
+      "resource_limits": "Safe diagnostic <=8s/8KiB; operation must use the module-specific bounded runner; no arbitrary shell; OS isolation is adapter-dependent",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": null,
+      "installed_version": null,
+      "version_exit_code": null,
+      "platform_status": "compatible",
+      "missing_dependencies": [],
+      "compatibility_status": "not_installed",
+      "safe_test": {
+        "status": "not_run",
+        "reason": "Executable missing, dependency missing, or executable identity not verified."
+      },
+      "tested": false,
+      "health_status": "missing",
+      "adapter_implementation_status": "discovery_only",
+      "adapter_notes": "Only executable discovery and fixed safe local diagnostics are implemented; no target operation is claimed.",
+      "available": false,
+      "last_health_check": "2026-11-29T22:28:44Z"
+    },
+    {
+      "id": "auditctl",
+      "name": "Linux audit userspace",
+      "category": "infrastructure",
+      "description": "Read-only audit subsystem status",
+      "executable": "auditctl",
+      "expected_version": "3.x",
+      "package": "auditd",
+      "install_source": "Kali/Debian/Ubuntu official repository; verify package provenance",
+      "required_permissions": "some status operations require CAP_AUDIT_CONTROL; no policy changes",
+      "dependencies": [],
+      "supported_os": [
+        "Linux"
+      ],
+      "operations": [
+        "version_check",
+        "read_only_audit_status"
+      ],
+      "argument_schema": "Fixed local diagnostic only; target operations require typed module-specific arguments",
+      "version_args": [
+        "-v"
+      ],
+      "safe_test_args": [
+        "-v"
+      ],
+      "identity_pattern": "",
+      "output_parser": "linux_audit_status_text_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 5,
+      "resource_limits": "Safe diagnostic <=8s/8KiB; operation must use the module-specific bounded runner; no arbitrary shell; OS isolation is adapter-dependent",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": null,
+      "installed_version": null,
+      "version_exit_code": null,
+      "platform_status": "compatible",
+      "missing_dependencies": [],
+      "compatibility_status": "not_installed",
+      "safe_test": {
+        "status": "not_run",
+        "reason": "Executable missing, dependency missing, or executable identity not verified."
+      },
+      "tested": false,
+      "health_status": "missing",
+      "adapter_implementation_status": "discovery_only",
+      "adapter_notes": "Only executable discovery and fixed safe local diagnostics are implemented; no target operation is claimed.",
+      "available": false,
+      "last_health_check": "2026-11-29T22:28:44Z"
+    },
+    {
+      "id": "iproute2_ip",
+      "name": "iproute2 ip",
+      "category": "infrastructure",
+      "description": "Read-only network interface and route inventory",
+      "executable": "ip",
+      "expected_version": "6.x",
+      "package": "iproute2",
+      "install_source": "Kali/Debian/Ubuntu official repository; verify package provenance",
+      "required_permissions": "unprivileged local user",
+      "dependencies": [],
+      "supported_os": [
+        "Linux"
+      ],
+      "operations": [
+        "version_check",
+        "read_only_interface_inventory"
+      ],
+      "argument_schema": "Fixed local diagnostic only; target operations require typed module-specific arguments",
+      "version_args": [
+        "-Version"
+      ],
+      "safe_test_args": [
+        "-Version"
+      ],
+      "identity_pattern": "",
+      "output_parser": "iproute2_inventory_text_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 5,
+      "resource_limits": "Safe diagnostic <=8s/8KiB; operation must use the module-specific bounded runner; no arbitrary shell; OS isolation is adapter-dependent",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": "/usr/sbin/ip",
+      "installed_version": "ip utility, iproute2-6.15.0, libbpf 1.5.0",
+      "version_exit_code": 0,
+      "platform_status": "compatible",
+      "missing_dependencies": [],
+      "compatibility_status": "compatible",
+      "safe_test": {
+        "status": "passed",
+        "exit_code": 0,
+        "parsed_output": {
+          "format": "text",
+          "line_count": 1,
+          "summary": "ip utility, iproute2-6.15.0, libbpf 1.5.0"
+        },
+        "output_bytes": 42
+      },
+      "tested": true,
+      "health_status": "operational_test_passed",
+      "adapter_implementation_status": "discovery_only",
+      "adapter_notes": "Only executable discovery and fixed safe local diagnostics are implemented; no target operation is claimed.",
+      "available": true,
+      "last_health_check": "2026-11-29T22:28:44Z"
+    },
+    {
+      "id": "ss",
+      "name": "iproute2 ss",
+      "category": "infrastructure",
+      "description": "Read-only socket inventory",
+      "executable": "ss",
+      "expected_version": "6.x",
+      "package": "iproute2",
+      "install_source": "Kali/Debian/Ubuntu official repository; verify package provenance",
+      "required_permissions": "unprivileged local user",
+      "dependencies": [],
+      "supported_os": [
+        "Linux"
+      ],
+      "operations": [
+        "version_check",
+        "read_only_socket_inventory"
+      ],
+      "argument_schema": "Fixed local diagnostic only; target operations require typed module-specific arguments",
+      "version_args": [
+        "-V"
+      ],
+      "safe_test_args": [
+        "-V"
+      ],
+      "identity_pattern": "",
+      "output_parser": "socket_inventory_text_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 5,
+      "resource_limits": "Safe diagnostic <=8s/8KiB; operation must use the module-specific bounded runner; no arbitrary shell; OS isolation is adapter-dependent",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": "/usr/bin/ss",
+      "installed_version": "ss utility, iproute2-6.15.0",
+      "version_exit_code": 0,
+      "platform_status": "compatible",
+      "missing_dependencies": [],
+      "compatibility_status": "compatible",
+      "safe_test": {
+        "status": "passed",
+        "exit_code": 0,
+        "parsed_output": {
+          "format": "text",
+          "line_count": 1,
+          "summary": "ss utility, iproute2-6.15.0"
+        },
+        "output_bytes": 28
+      },
+      "tested": true,
+      "health_status": "operational_test_passed",
+      "adapter_implementation_status": "discovery_only",
+      "adapter_notes": "Only executable discovery and fixed safe local diagnostics are implemented; no target operation is claimed.",
+      "available": true,
+      "last_health_check": "2026-11-29T22:28:44Z"
+    },
+    {
+      "id": "powershell_legacy",
+      "name": "Windows PowerShell",
+      "category": "infrastructure",
+      "description": "Read-only Windows host audit runtime",
+      "executable": "powershell.exe",
+      "expected_version": "5.x",
+      "package": null,
+      "install_source": "Official upstream release or vendor repository; manual provenance verification required",
+      "required_permissions": "unprivileged local user",
+      "dependencies": [],
+      "supported_os": [
+        "Windows"
+      ],
+      "operations": [
+        "version_check",
+        "read_only_windows_inventory"
+      ],
+      "argument_schema": "Fixed local diagnostic only; target operations require typed module-specific arguments",
+      "version_args": [
+        "-NoLogo",
+        "-NoProfile",
+        "-NonInteractive",
+        "-Command",
+        "$PSVersionTable.PSVersion.ToString()"
+      ],
+      "safe_test_args": [
+        "-NoLogo",
+        "-NoProfile",
+        "-NonInteractive",
+        "-Command",
+        "$PSVersionTable.PSVersion.ToString()"
+      ],
+      "identity_pattern": "",
+      "output_parser": "powershell_convertto_json_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 5,
+      "resource_limits": "Safe diagnostic <=8s/8KiB; operation must use the module-specific bounded runner; no arbitrary shell; OS isolation is adapter-dependent",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": null,
+      "installed_version": null,
+      "version_exit_code": null,
+      "platform_status": "unsupported_platform",
+      "missing_dependencies": [],
+      "compatibility_status": "not_installed",
+      "safe_test": {
+        "status": "not_run",
+        "reason": "Executable missing, dependency missing, or executable identity not verified."
+      },
+      "tested": false,
+      "health_status": "unsupported_platform",
+      "adapter_implementation_status": "discovery_only",
+      "adapter_notes": "Only executable discovery and fixed safe local diagnostics are implemented; no target operation is claimed.",
+      "available": false,
+      "last_health_check": "2026-11-29T22:28:44Z"
+    },
+    {
+      "id": "powershell",
+      "name": "PowerShell",
+      "category": "infrastructure",
+      "description": "Read-only Windows host audit runtime",
+      "executable": "pwsh",
+      "expected_version": "7.x",
+      "package": "powershell",
+      "install_source": "Kali/Debian/Ubuntu official repository; verify package provenance",
+      "required_permissions": "unprivileged local user",
+      "dependencies": [],
+      "supported_os": [
+        "Windows",
+        "Linux",
+        "Darwin"
+      ],
+      "operations": [
+        "version_check",
+        "read_only_windows_inventory"
+      ],
+      "argument_schema": "Fixed local diagnostic only; target operations require typed module-specific arguments",
+      "version_args": [
+        "-NoLogo",
+        "-NoProfile",
+        "-NonInteractive",
+        "-Command",
+        "$PSVersionTable.PSVersion.ToString()"
+      ],
+      "safe_test_args": [
+        "-NoLogo",
+        "-NoProfile",
+        "-NonInteractive",
+        "-Command",
+        "$PSVersionTable.PSVersion.ToString()"
+      ],
+      "identity_pattern": "",
+      "output_parser": "powershell_convertto_json_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 5,
+      "resource_limits": "Safe diagnostic <=8s/8KiB; operation must use the module-specific bounded runner; no arbitrary shell; OS isolation is adapter-dependent",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": null,
+      "installed_version": null,
+      "version_exit_code": null,
+      "platform_status": "compatible",
+      "missing_dependencies": [],
+      "compatibility_status": "not_installed",
+      "safe_test": {
+        "status": "not_run",
+        "reason": "Executable missing, dependency missing, or executable identity not verified."
+      },
+      "tested": false,
+      "health_status": "missing",
+      "adapter_implementation_status": "discovery_only",
+      "adapter_notes": "Only executable discovery and fixed safe local diagnostics are implemented; no target operation is claimed.",
+      "available": false,
+      "last_health_check": "2026-11-29T22:28:44Z"
+    },
+    {
+      "id": "psql",
+      "name": "PostgreSQL client",
+      "category": "database",
+      "description": "Database connectivity and configuration inspection",
+      "executable": "psql",
+      "expected_version": "14.x",
+      "package": "postgresql-client",
+      "install_source": "Kali/Debian/Ubuntu official repository; verify package provenance",
+      "required_permissions": "dedicated read-only database account",
+      "dependencies": [],
+      "supported_os": [
+        "Linux"
+      ],
+      "operations": [
+        "version_check",
+        "configured_read_only_connection"
+      ],
+      "argument_schema": "{\"configured_read_only_connection\":{\"required\":[\"connection_ref\"],\"allowed\":[\"connection_ref\"],\"types\":{\"connection_ref\":\"str\"}}}",
+      "version_args": [
+        "--version"
+      ],
+      "safe_test_args": [
+        "--version"
+      ],
+      "identity_pattern": "",
+      "output_parser": "postgres_catalog_json_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 5,
+      "resource_limits": "Safe diagnostic <=8s/8KiB; operation must use the module-specific bounded runner; no arbitrary shell; OS isolation is adapter-dependent",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": null,
+      "installed_version": null,
+      "version_exit_code": null,
+      "platform_status": "compatible",
+      "missing_dependencies": [],
+      "compatibility_status": "not_installed",
+      "safe_test": {
+        "status": "not_run",
+        "reason": "Executable missing, dependency missing, or executable identity not verified."
+      },
+      "tested": false,
+      "health_status": "missing",
+      "adapter_implementation_status": "discovery_only",
+      "adapter_notes": "No database assessment connector is implemented; credentialed access is not attempted.",
+      "available": false,
+      "last_health_check": "2026-11-29T22:28:44Z"
+    },
+    {
+      "id": "mysql",
+      "name": "MySQL/MariaDB client",
+      "category": "database",
+      "description": "Database client and read-only metadata inspection",
+      "executable": "mysql",
+      "expected_version": "8.x+",
+      "package": "default-mysql-client",
+      "install_source": "Kali/Debian/Ubuntu official repository; verify package provenance",
+      "required_permissions": "dedicated read-only database account",
+      "dependencies": [],
+      "supported_os": [
+        "Linux"
+      ],
+      "operations": [
+        "version_check",
+        "configured_read_only_connection"
+      ],
+      "argument_schema": "{\"configured_read_only_connection\":{\"required\":[\"connection_ref\"],\"allowed\":[\"connection_ref\"],\"types\":{\"connection_ref\":\"str\"}}}",
+      "version_args": [
+        "--version"
+      ],
+      "safe_test_args": [
+        "--version"
+      ],
+      "identity_pattern": "",
+      "output_parser": "mysql_json_or_table_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 5,
+      "resource_limits": "Safe diagnostic <=8s/8KiB; operation must use the module-specific bounded runner; no arbitrary shell; OS isolation is adapter-dependent",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": null,
+      "installed_version": null,
+      "version_exit_code": null,
+      "platform_status": "compatible",
+      "missing_dependencies": [],
+      "compatibility_status": "not_installed",
+      "safe_test": {
+        "status": "not_run",
+        "reason": "Executable missing, dependency missing, or executable identity not verified."
+      },
+      "tested": false,
+      "health_status": "missing",
+      "adapter_implementation_status": "discovery_only",
+      "adapter_notes": "No database assessment connector is implemented; credentialed access is not attempted.",
+      "available": false,
+      "last_health_check": "2026-11-29T22:28:44Z"
+    },
+    {
+      "id": "mongosh",
+      "name": "MongoDB Shell",
+      "category": "database",
+      "description": "MongoDB read-only metadata inspection",
+      "executable": "mongosh",
+      "expected_version": "2.x",
+      "package": "mongodb-mongosh",
+      "install_source": "Kali/Debian/Ubuntu official repository; verify package provenance",
+      "required_permissions": "dedicated read-only database account",
+      "dependencies": [],
+      "supported_os": [
+        "Linux"
+      ],
+      "operations": [
+        "version_check",
+        "configured_read_only_connection"
+      ],
+      "argument_schema": "{\"configured_read_only_connection\":{\"required\":[\"connection_ref\"],\"allowed\":[\"connection_ref\"],\"types\":{\"connection_ref\":\"str\"}}}",
+      "version_args": [
+        "--version"
+      ],
+      "safe_test_args": [
+        "--version"
+      ],
+      "identity_pattern": "",
+      "output_parser": "mongodb_json_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 5,
+      "resource_limits": "Safe diagnostic <=8s/8KiB; operation must use the module-specific bounded runner; no arbitrary shell; OS isolation is adapter-dependent",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": null,
+      "installed_version": null,
+      "version_exit_code": null,
+      "platform_status": "compatible",
+      "missing_dependencies": [],
+      "compatibility_status": "not_installed",
+      "safe_test": {
+        "status": "not_run",
+        "reason": "Executable missing, dependency missing, or executable identity not verified."
+      },
+      "tested": false,
+      "health_status": "missing",
+      "adapter_implementation_status": "discovery_only",
+      "adapter_notes": "No database assessment connector is implemented; credentialed access is not attempted.",
+      "available": false,
+      "last_health_check": "2026-11-29T22:28:44Z"
+    },
+    {
+      "id": "sqlite3",
+      "name": "SQLite CLI",
+      "category": "database",
+      "description": "Local SQLite metadata and integrity checks",
+      "executable": "sqlite3",
+      "expected_version": "3.x",
+      "package": "sqlite3",
+      "install_source": "Kali/Debian/Ubuntu official repository; verify package provenance",
+      "required_permissions": "filesystem permission to selected local database",
+      "dependencies": [],
+      "supported_os": [
+        "Linux"
+      ],
+      "operations": [
+        "version_check",
+        "read_only_local_db_integrity"
+      ],
+      "argument_schema": "Fixed local diagnostic only; target operations require typed module-specific arguments",
+      "version_args": [
+        "--version"
+      ],
+      "safe_test_args": [
+        "--version"
+      ],
+      "identity_pattern": "",
+      "output_parser": "sqlite_integrity_text_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 5,
+      "resource_limits": "Safe diagnostic <=8s/8KiB; operation must use the module-specific bounded runner; no arbitrary shell; OS isolation is adapter-dependent",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": null,
+      "installed_version": null,
+      "version_exit_code": null,
+      "platform_status": "compatible",
+      "missing_dependencies": [],
+      "compatibility_status": "not_installed",
+      "safe_test": {
+        "status": "not_run",
+        "reason": "Executable missing, dependency missing, or executable identity not verified."
+      },
+      "tested": false,
+      "health_status": "missing",
+      "adapter_implementation_status": "discovery_only",
+      "adapter_notes": "Only executable discovery and fixed safe local diagnostics are implemented; no target operation is claimed.",
+      "available": false,
+      "last_health_check": "2026-11-29T22:28:44Z"
+    },
+    {
+      "id": "redis_cli",
+      "name": "Redis CLI",
+      "category": "database",
+      "description": "Read-only Redis server metadata when explicitly configured",
+      "executable": "redis-cli",
+      "expected_version": "6.x",
+      "package": "redis-tools",
+      "install_source": "Kali/Debian/Ubuntu official repository; verify package provenance",
+      "required_permissions": "explicit endpoint and read-only ACL account",
+      "dependencies": [],
+      "supported_os": [
+        "Linux"
+      ],
+      "operations": [
+        "version_check",
+        "configured_read_only_info"
+      ],
+      "argument_schema": "{\"configured_read_only_info\":{\"required\":[\"connection_ref\"],\"allowed\":[\"connection_ref\"],\"types\":{\"connection_ref\":\"str\"}}}",
+      "version_args": [
+        "--version"
+      ],
+      "safe_test_args": [
+        "--version"
+      ],
+      "identity_pattern": "",
+      "output_parser": "redis_info_text_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 5,
+      "resource_limits": "Safe diagnostic <=8s/8KiB; operation must use the module-specific bounded runner; no arbitrary shell; OS isolation is adapter-dependent",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": null,
+      "installed_version": null,
+      "version_exit_code": null,
+      "platform_status": "compatible",
+      "missing_dependencies": [],
+      "compatibility_status": "not_installed",
+      "safe_test": {
+        "status": "not_run",
+        "reason": "Executable missing, dependency missing, or executable identity not verified."
+      },
+      "tested": false,
+      "health_status": "missing",
+      "adapter_implementation_status": "discovery_only",
+      "adapter_notes": "Only executable discovery and fixed safe local diagnostics are implemented; no target operation is claimed.",
+      "available": false,
+      "last_health_check": "2026-11-29T22:28:44Z"
+    },
+    {
+      "id": "sqlmap",
+      "name": "sqlmap",
+      "category": "database",
+      "description": "SQL injection assessment; active requests are disabled by default",
+      "executable": "sqlmap",
+      "expected_version": "1.x",
+      "package": "sqlmap",
+      "install_source": "Kali/Debian/Ubuntu official repository; verify package provenance",
+      "required_permissions": "explicit target authorization and separate reviewer approval",
+      "dependencies": [],
+      "supported_os": [
+        "Linux"
+      ],
+      "operations": [
+        "version_check",
+        "authorized_non_destructive_probe"
+      ],
+      "argument_schema": "{\"authorized_non_destructive_probe\":{\"required\":[\"url\",\"parameter\"],\"allowed\":[\"url\",\"parameter\"],\"types\":{\"url\":\"str\",\"parameter\":\"str\"}}}",
+      "version_args": [
+        "--version"
+      ],
+      "safe_test_args": [
+        "--version"
+      ],
+      "identity_pattern": "",
+      "output_parser": "sqlmap_json_or_text_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 5,
+      "resource_limits": "Safe diagnostic <=8s/8KiB; operation must use the module-specific bounded runner; no arbitrary shell; OS isolation is adapter-dependent",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": null,
+      "installed_version": null,
+      "version_exit_code": null,
+      "platform_status": "compatible",
+      "missing_dependencies": [],
+      "compatibility_status": "not_installed",
+      "safe_test": {
+        "status": "not_run",
+        "reason": "Executable missing, dependency missing, or executable identity not verified."
+      },
+      "tested": false,
+      "health_status": "missing",
+      "adapter_implementation_status": "discovery_only",
+      "adapter_notes": "No sqlmap execution adapter is enabled; active SQL injection tests require a separately reviewed design.",
+      "available": false,
+      "last_health_check": "2026-11-29T22:28:44Z"
+    },
+    {
+      "id": "iw",
+      "name": "iw",
+      "category": "wireless",
+      "description": "Read-only Linux wireless interface inventory",
+      "executable": "iw",
+      "expected_version": "5.x",
+      "package": "iw",
+      "install_source": "Kali/Debian/Ubuntu official repository; verify package provenance",
+      "required_permissions": "unprivileged; some interface metadata may require netlink permissions",
+      "dependencies": [],
+      "supported_os": [
+        "Linux"
+      ],
+      "operations": [
+        "version_check",
+        "read_only_interface_inventory"
+      ],
+      "argument_schema": "Fixed local diagnostic only; target operations require typed module-specific arguments",
+      "version_args": [
+        "--version"
+      ],
+      "safe_test_args": [
+        "help"
+      ],
+      "identity_pattern": "",
+      "output_parser": "iw_text_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 5,
+      "resource_limits": "Safe diagnostic <=8s/8KiB; operation must use the module-specific bounded runner; no arbitrary shell; OS isolation is adapter-dependent",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": null,
+      "installed_version": null,
+      "version_exit_code": null,
+      "platform_status": "compatible",
+      "missing_dependencies": [],
+      "compatibility_status": "not_installed",
+      "safe_test": {
+        "status": "not_run",
+        "reason": "Executable missing, dependency missing, or executable identity not verified."
+      },
+      "tested": false,
+      "health_status": "missing",
+      "adapter_implementation_status": "read_only_inventory_adapter",
+      "adapter_notes": "R9 reads interface/driver capabilities; no radio mode change or transmission.",
+      "available": false,
+      "last_health_check": "2026-11-29T22:28:44Z"
+    },
+    {
+      "id": "iwconfig",
+      "name": "wireless-tools iwconfig",
+      "category": "wireless",
+      "description": "Legacy wireless interface inventory",
+      "executable": "iwconfig",
+      "expected_version": "30.x",
+      "package": "wireless-tools",
+      "install_source": "Kali/Debian/Ubuntu official repository; verify package provenance",
+      "required_permissions": "unprivileged local user",
+      "dependencies": [],
+      "supported_os": [
+        "Linux"
+      ],
+      "operations": [
+        "version_check",
+        "read_only_interface_inventory"
+      ],
+      "argument_schema": "Fixed local diagnostic only; target operations require typed module-specific arguments",
+      "version_args": [
+        "--version"
+      ],
+      "safe_test_args": [
+        "--version"
+      ],
+      "identity_pattern": "",
+      "output_parser": "iwconfig_text_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 5,
+      "resource_limits": "Safe diagnostic <=8s/8KiB; operation must use the module-specific bounded runner; no arbitrary shell; OS isolation is adapter-dependent",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": null,
+      "installed_version": null,
+      "version_exit_code": null,
+      "platform_status": "compatible",
+      "missing_dependencies": [],
+      "compatibility_status": "not_installed",
+      "safe_test": {
+        "status": "not_run",
+        "reason": "Executable missing, dependency missing, or executable identity not verified."
+      },
+      "tested": false,
+      "health_status": "missing",
+      "adapter_implementation_status": "discovery_only",
+      "adapter_notes": "Only executable discovery and fixed safe local diagnostics are implemented; no target operation is claimed.",
+      "available": false,
+      "last_health_check": "2026-11-29T22:28:44Z"
+    },
+    {
+      "id": "hciconfig",
+      "name": "BlueZ hciconfig",
+      "category": "wireless",
+      "description": "Legacy Bluetooth controller inventory",
+      "executable": "hciconfig",
+      "expected_version": "5.x",
+      "package": "bluez",
+      "install_source": "Kali/Debian/Ubuntu official repository; verify package provenance",
+      "required_permissions": "unprivileged local user",
+      "dependencies": [],
+      "supported_os": [
+        "Linux"
+      ],
+      "operations": [
+        "version_check",
+        "read_only_controller_inventory"
+      ],
+      "argument_schema": "Fixed local diagnostic only; target operations require typed module-specific arguments",
+      "version_args": [
+        "-h"
+      ],
+      "safe_test_args": [
+        "-h"
+      ],
+      "identity_pattern": "",
+      "output_parser": "hciconfig_text_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 5,
+      "resource_limits": "Safe diagnostic <=8s/8KiB; operation must use the module-specific bounded runner; no arbitrary shell; OS isolation is adapter-dependent",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": null,
+      "installed_version": null,
+      "version_exit_code": null,
+      "platform_status": "compatible",
+      "missing_dependencies": [],
+      "compatibility_status": "not_installed",
+      "safe_test": {
+        "status": "not_run",
+        "reason": "Executable missing, dependency missing, or executable identity not verified."
+      },
+      "tested": false,
+      "health_status": "missing",
+      "adapter_implementation_status": "discovery_only",
+      "adapter_notes": "Only executable discovery and fixed safe local diagnostics are implemented; no target operation is claimed.",
+      "available": false,
+      "last_health_check": "2026-11-29T22:28:44Z"
+    },
+    {
+      "id": "bluez",
+      "name": "BlueZ tools",
+      "category": "wireless",
+      "description": "BlueZ command-line utilities (bluetoothctl required for controller inventory)",
+      "executable": "bluetoothctl",
+      "expected_version": "5.x",
+      "package": "bluez",
+      "install_source": "Kali/Debian/Ubuntu official repository; verify package provenance",
+      "required_permissions": "local BlueZ D-Bus; no pairing, advertising or RF transmit",
+      "dependencies": [
+        "dbus-daemon"
+      ],
+      "supported_os": [
+        "Linux"
+      ],
+      "operations": [
+        "version_check",
+        "read_only_controller_inventory"
+      ],
+      "argument_schema": "Fixed local diagnostic only; target operations require typed module-specific arguments",
+      "version_args": [
+        "--version"
+      ],
+      "safe_test_args": [
+        "--version"
+      ],
+      "identity_pattern": "",
+      "output_parser": "bluez_text_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 5,
+      "resource_limits": "Safe diagnostic <=8s/8KiB; operation must use the module-specific bounded runner; no arbitrary shell; OS isolation is adapter-dependent",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": null,
+      "installed_version": null,
+      "version_exit_code": null,
+      "platform_status": "compatible",
+      "missing_dependencies": [],
+      "compatibility_status": "not_installed",
+      "safe_test": {
+        "status": "not_run",
+        "reason": "Executable missing, dependency missing, or executable identity not verified."
+      },
+      "tested": false,
+      "health_status": "missing",
+      "adapter_implementation_status": "read_only_inventory_adapter",
+      "adapter_notes": "Alias for BlueZ controller inventory; no pairing or RF operation.",
+      "available": false,
+      "last_health_check": "2026-11-29T22:28:44Z"
+    },
+    {
+      "id": "bluetoothctl",
+      "name": "BlueZ bluetoothctl",
+      "category": "wireless",
+      "description": "Bluetooth controller and paired-device inventory",
+      "executable": "bluetoothctl",
+      "expected_version": "5.x",
+      "package": "bluez",
+      "install_source": "Kali/Debian/Ubuntu official repository; verify package provenance",
+      "required_permissions": "local BlueZ D-Bus; no pairing, advertising or RF transmit",
+      "dependencies": [
+        "dbus-daemon"
+      ],
+      "supported_os": [
+        "Linux"
+      ],
+      "operations": [
+        "version_check",
+        "read_only_controller_inventory"
+      ],
+      "argument_schema": "Fixed local diagnostic only; target operations require typed module-specific arguments",
+      "version_args": [
+        "--version"
+      ],
+      "safe_test_args": [
+        "--version"
+      ],
+      "identity_pattern": "",
+      "output_parser": "bluez_text_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 5,
+      "resource_limits": "Safe diagnostic <=8s/8KiB; operation must use the module-specific bounded runner; no arbitrary shell; OS isolation is adapter-dependent",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": null,
+      "installed_version": null,
+      "version_exit_code": null,
+      "platform_status": "compatible",
+      "missing_dependencies": [],
+      "compatibility_status": "not_installed",
+      "safe_test": {
+        "status": "not_run",
+        "reason": "Executable missing, dependency missing, or executable identity not verified."
+      },
+      "tested": false,
+      "health_status": "missing",
+      "adapter_implementation_status": "read_only_inventory_adapter",
+      "adapter_notes": "R9 reads controller inventory and cached device properties; no pairing or transmission.",
+      "available": false,
+      "last_health_check": "2026-11-29T22:28:44Z"
+    },
+    {
+      "id": "lsusb",
+      "name": "usbutils lsusb",
+      "category": "wireless",
+      "description": "Local USB hardware inventory",
+      "executable": "lsusb",
+      "expected_version": "1.x",
+      "package": "usbutils",
+      "install_source": "Kali/Debian/Ubuntu official repository; verify package provenance",
+      "required_permissions": "unprivileged local user",
+      "dependencies": [],
+      "supported_os": [
+        "Linux"
+      ],
+      "operations": [
+        "version_check",
+        "read_only_hardware_inventory"
+      ],
+      "argument_schema": "Fixed local diagnostic only; target operations require typed module-specific arguments",
+      "version_args": [
+        "--version"
+      ],
+      "safe_test_args": [
+        "--version"
+      ],
+      "identity_pattern": "",
+      "output_parser": "lsusb_inventory_text_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 5,
+      "resource_limits": "Safe diagnostic <=8s/8KiB; operation must use the module-specific bounded runner; no arbitrary shell; OS isolation is adapter-dependent",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": null,
+      "installed_version": null,
+      "version_exit_code": null,
+      "platform_status": "compatible",
+      "missing_dependencies": [],
+      "compatibility_status": "not_installed",
+      "safe_test": {
+        "status": "not_run",
+        "reason": "Executable missing, dependency missing, or executable identity not verified."
+      },
+      "tested": false,
+      "health_status": "missing",
+      "adapter_implementation_status": "discovery_only",
+      "adapter_notes": "Only executable discovery and fixed safe local diagnostics are implemented; no target operation is claimed.",
+      "available": false,
+      "last_health_check": "2026-11-29T22:28:44Z"
+    },
+    {
+      "id": "lspci",
+      "name": "pciutils lspci",
+      "category": "wireless",
+      "description": "Local PCI hardware inventory",
+      "executable": "lspci",
+      "expected_version": "3.x",
+      "package": "pciutils",
+      "install_source": "Kali/Debian/Ubuntu official repository; verify package provenance",
+      "required_permissions": "unprivileged local user",
+      "dependencies": [],
+      "supported_os": [
+        "Linux"
+      ],
+      "operations": [
+        "version_check",
+        "read_only_hardware_inventory"
+      ],
+      "argument_schema": "Fixed local diagnostic only; target operations require typed module-specific arguments",
+      "version_args": [
+        "--version"
+      ],
+      "safe_test_args": [
+        "--version"
+      ],
+      "identity_pattern": "",
+      "output_parser": "lspci_inventory_text_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 5,
+      "resource_limits": "Safe diagnostic <=8s/8KiB; operation must use the module-specific bounded runner; no arbitrary shell; OS isolation is adapter-dependent",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": null,
+      "installed_version": null,
+      "version_exit_code": null,
+      "platform_status": "compatible",
+      "missing_dependencies": [],
+      "compatibility_status": "not_installed",
+      "safe_test": {
+        "status": "not_run",
+        "reason": "Executable missing, dependency missing, or executable identity not verified."
+      },
+      "tested": false,
+      "health_status": "missing",
+      "adapter_implementation_status": "discovery_only",
+      "adapter_notes": "Only executable discovery and fixed safe local diagnostics are implemented; no target operation is claimed.",
+      "available": false,
+      "last_health_check": "2026-11-29T22:28:44Z"
+    },
+    {
+      "id": "ldapsearch",
+      "name": "OpenLDAP ldapsearch",
+      "category": "identity",
+      "description": "LDAP read-only directory query client",
+      "executable": "ldapsearch",
+      "expected_version": "2.x",
+      "package": "ldap-utils",
+      "install_source": "Kali/Debian/Ubuntu official repository; verify package provenance",
+      "required_permissions": "explicit LDAP URI and read-only bind identity; TLS validation",
+      "dependencies": [],
+      "supported_os": [
+        "Linux"
+      ],
+      "operations": [
+        "version_check",
+        "configured_read_only_ldap_query"
+      ],
+      "argument_schema": "{\"configured_read_only_ldap_query\":{\"required\":[\"connection_ref\",\"base_dn\"],\"allowed\":[\"connection_ref\",\"base_dn\"],\"types\":{\"connection_ref\":\"str\",\"base_dn\":\"str\"}}}",
+      "version_args": [
+        "-VV"
+      ],
+      "safe_test_args": [
+        "-VV"
+      ],
+      "identity_pattern": "",
+      "output_parser": "ldif_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 5,
+      "resource_limits": "Safe diagnostic <=8s/8KiB; operation must use the module-specific bounded runner; no arbitrary shell; OS isolation is adapter-dependent",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": null,
+      "installed_version": null,
+      "version_exit_code": null,
+      "platform_status": "compatible",
+      "missing_dependencies": [],
+      "compatibility_status": "not_installed",
+      "safe_test": {
+        "status": "not_run",
+        "reason": "Executable missing, dependency missing, or executable identity not verified."
+      },
+      "tested": false,
+      "health_status": "missing",
+      "adapter_implementation_status": "inventory_import_only",
+      "adapter_notes": "R10 normalizes supplied AD/identity exports; no live LDAP CLI connector is implemented.",
+      "available": false,
+      "last_health_check": "2026-11-29T22:28:44Z"
+    },
+    {
+      "id": "ldapwhoami",
+      "name": "OpenLDAP ldapwhoami",
+      "category": "identity",
+      "description": "LDAP bind identity verification",
+      "executable": "ldapwhoami",
+      "expected_version": "2.x",
+      "package": "ldap-utils",
+      "install_source": "Kali/Debian/Ubuntu official repository; verify package provenance",
+      "required_permissions": "explicit LDAP URI and read-only bind identity",
+      "dependencies": [],
+      "supported_os": [
+        "Linux"
+      ],
+      "operations": [
+        "version_check",
+        "configured_identity_check"
+      ],
+      "argument_schema": "{\"configured_identity_check\":{\"required\":[\"connection_ref\"],\"allowed\":[\"connection_ref\"],\"types\":{\"connection_ref\":\"str\"}}}",
+      "version_args": [
+        "-VV"
+      ],
+      "safe_test_args": [
+        "-VV"
+      ],
+      "identity_pattern": "",
+      "output_parser": "ldap_identity_text_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 5,
+      "resource_limits": "Safe diagnostic <=8s/8KiB; operation must use the module-specific bounded runner; no arbitrary shell; OS isolation is adapter-dependent",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": null,
+      "installed_version": null,
+      "version_exit_code": null,
+      "platform_status": "compatible",
+      "missing_dependencies": [],
+      "compatibility_status": "not_installed",
+      "safe_test": {
+        "status": "not_run",
+        "reason": "Executable missing, dependency missing, or executable identity not verified."
+      },
+      "tested": false,
+      "health_status": "missing",
+      "adapter_implementation_status": "inventory_import_only",
+      "adapter_notes": "R10 normalizes supplied identity exports; no live LDAP CLI connector is implemented.",
+      "available": false,
+      "last_health_check": "2026-11-29T22:28:44Z"
+    },
+    {
+      "id": "kinit",
+      "name": "MIT Kerberos kinit",
+      "category": "identity",
+      "description": "Kerberos ticket acquisition utility",
+      "executable": "kinit",
+      "expected_version": "1.x",
+      "package": "krb5-user",
+      "install_source": "Kali/Debian/Ubuntu official repository; verify package provenance",
+      "required_permissions": "explicit user action and approved realm; no credential capture",
+      "dependencies": [],
+      "supported_os": [
+        "Linux"
+      ],
+      "operations": [
+        "version_check",
+        "configured_credential_check"
+      ],
+      "argument_schema": "{\"configured_credential_check\":{\"required\":[\"realm_ref\"],\"allowed\":[\"realm_ref\"],\"types\":{\"realm_ref\":\"str\"}}}",
+      "version_args": [
+        "-V"
+      ],
+      "safe_test_args": [
+        "-V"
+      ],
+      "identity_pattern": "",
+      "output_parser": "kerberos_ticket_text_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 5,
+      "resource_limits": "Safe diagnostic <=8s/8KiB; operation must use the module-specific bounded runner; no arbitrary shell; OS isolation is adapter-dependent",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": null,
+      "installed_version": null,
+      "version_exit_code": null,
+      "platform_status": "compatible",
+      "missing_dependencies": [],
+      "compatibility_status": "not_installed",
+      "safe_test": {
+        "status": "not_run",
+        "reason": "Executable missing, dependency missing, or executable identity not verified."
+      },
+      "tested": false,
+      "health_status": "missing",
+      "adapter_implementation_status": "inventory_import_only",
+      "adapter_notes": "R10 normalizes supplied Kerberos/identity data; no live ticket acquisition is implemented.",
+      "available": false,
+      "last_health_check": "2026-11-29T22:28:44Z"
+    },
+    {
+      "id": "kvno",
+      "name": "MIT Kerberos kvno",
+      "category": "identity",
+      "description": "Kerberos service-ticket inspection",
+      "executable": "kvno",
+      "expected_version": "1.x",
+      "package": "krb5-user",
+      "install_source": "Kali/Debian/Ubuntu official repository; verify package provenance",
+      "required_permissions": "approved realm and service principal",
+      "dependencies": [],
+      "supported_os": [
+        "Linux"
+      ],
+      "operations": [
+        "version_check",
+        "configured_service_ticket_check"
+      ],
+      "argument_schema": "{\"configured_service_ticket_check\":{\"required\":[\"realm_ref\",\"service_ref\"],\"allowed\":[\"realm_ref\",\"service_ref\"],\"types\":{\"realm_ref\":\"str\",\"service_ref\":\"str\"}}}",
+      "version_args": [
+        "--version"
+      ],
+      "safe_test_args": [
+        "--version"
+      ],
+      "identity_pattern": "",
+      "output_parser": "kerberos_service_ticket_text_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 5,
+      "resource_limits": "Safe diagnostic <=8s/8KiB; operation must use the module-specific bounded runner; no arbitrary shell; OS isolation is adapter-dependent",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": null,
+      "installed_version": null,
+      "version_exit_code": null,
+      "platform_status": "compatible",
+      "missing_dependencies": [],
+      "compatibility_status": "not_installed",
+      "safe_test": {
+        "status": "not_run",
+        "reason": "Executable missing, dependency missing, or executable identity not verified."
+      },
+      "tested": false,
+      "health_status": "missing",
+      "adapter_implementation_status": "inventory_import_only",
+      "adapter_notes": "R10 normalizes supplied identity data; no live Kerberos service-ticket connector is implemented.",
+      "available": false,
+      "last_health_check": "2026-11-29T22:28:44Z"
+    },
+    {
+      "id": "samba_tool",
+      "name": "Samba samba-tool",
+      "category": "identity",
+      "description": "Active Directory-compatible directory inventory",
+      "executable": "samba-tool",
+      "expected_version": "4.x",
+      "package": "samba-common-bin",
+      "install_source": "Kali/Debian/Ubuntu official repository; verify package provenance",
+      "required_permissions": "explicit domain authorization; read-only account",
+      "dependencies": [],
+      "supported_os": [
+        "Linux"
+      ],
+      "operations": [
+        "version_check",
+        "configured_read_only_domain_inventory"
+      ],
+      "argument_schema": "{\"configured_read_only_domain_inventory\":{\"required\":[\"domain_ref\"],\"allowed\":[\"domain_ref\"],\"types\":{\"domain_ref\":\"str\"}}}",
+      "version_args": [
+        "--version"
+      ],
+      "safe_test_args": [
+        "--version"
+      ],
+      "identity_pattern": "",
+      "output_parser": "samba_json_or_text_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 5,
+      "resource_limits": "Safe diagnostic <=8s/8KiB; operation must use the module-specific bounded runner; no arbitrary shell; OS isolation is adapter-dependent",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": null,
+      "installed_version": null,
+      "version_exit_code": null,
+      "platform_status": "compatible",
+      "missing_dependencies": [],
+      "compatibility_status": "not_installed",
+      "safe_test": {
+        "status": "not_run",
+        "reason": "Executable missing, dependency missing, or executable identity not verified."
+      },
+      "tested": false,
+      "health_status": "missing",
+      "adapter_implementation_status": "inventory_import_only",
+      "adapter_notes": "R10 normalizes supplied AD exports; no live Samba/AD CLI connector is implemented.",
+      "available": false,
+      "last_health_check": "2026-11-29T22:28:44Z"
+    },
+    {
+      "id": "ghidra",
+      "name": "Ghidra headless analyzer",
+      "category": "code_security",
+      "description": "Headless static binary analysis; never executes analyzed binary",
+      "executable": "analyzeHeadless",
+      "expected_version": "11.x",
+      "package": null,
+      "install_source": "Official upstream release or vendor repository; manual provenance verification required",
+      "required_permissions": "local file access; uploaded binary never executed",
+      "dependencies": [],
+      "supported_os": [
+        "Linux"
+      ],
+      "operations": [
+        "version_check",
+        "local_static_binary_analysis"
+      ],
+      "argument_schema": "{\"local_static_binary_analysis\":{\"required\":[\"path\"],\"allowed\":[\"path\"],\"types\":{\"path\":\"str\"}}}",
+      "version_args": [
+        "-help"
+      ],
+      "safe_test_args": [
+        "-help"
+      ],
+      "identity_pattern": "ghidra|analyzeheadless|usage",
+      "output_parser": "ghidra_headless_log_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 5,
+      "resource_limits": "Safe diagnostic <=8s/8KiB; operation must use the module-specific bounded runner; no arbitrary shell; OS isolation is adapter-dependent",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": null,
+      "installed_version": null,
+      "version_exit_code": null,
+      "platform_status": "compatible",
+      "missing_dependencies": [],
+      "compatibility_status": "not_installed",
+      "safe_test": {
+        "status": "not_run",
+        "reason": "Executable missing, dependency missing, or executable identity not verified."
+      },
+      "tested": false,
+      "health_status": "missing",
+      "adapter_implementation_status": "discovery_only",
+      "adapter_notes": "Ghidra is not launched; uploaded binaries are never executed and no headless analysis adapter is enabled.",
+      "available": false,
+      "last_health_check": "2026-11-29T22:28:44Z"
+    },
+    {
+      "id": "gdb",
+      "name": "GNU Debugger",
+      "category": "code_security",
+      "description": "Static/debugger tooling; untrusted binaries are not run",
+      "executable": "gdb",
+      "expected_version": "14.x",
+      "package": "gdb",
+      "install_source": "Kali/Debian/Ubuntu official repository; verify package provenance",
+      "required_permissions": "debugging arbitrary processes disabled",
+      "dependencies": [],
+      "supported_os": [
+        "Linux"
+      ],
+      "operations": [
+        "version_check",
+        "local_binary_metadata"
+      ],
+      "argument_schema": "{\"local_binary_metadata\":{\"required\":[\"path\"],\"allowed\":[\"path\"],\"types\":{\"path\":\"str\"}}}",
+      "version_args": [
+        "--version"
+      ],
+      "safe_test_args": [
+        "--version"
+      ],
+      "identity_pattern": "",
+      "output_parser": "gdb_mi_or_text_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 5,
+      "resource_limits": "Safe diagnostic <=8s/8KiB; operation must use the module-specific bounded runner; no arbitrary shell; OS isolation is adapter-dependent",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": null,
+      "installed_version": null,
+      "version_exit_code": null,
+      "platform_status": "compatible",
+      "missing_dependencies": [],
+      "compatibility_status": "not_installed",
+      "safe_test": {
+        "status": "not_run",
+        "reason": "Executable missing, dependency missing, or executable identity not verified."
+      },
+      "tested": false,
+      "health_status": "missing",
+      "adapter_implementation_status": "discovery_only",
+      "adapter_notes": "GDB is not launched; debugging arbitrary binaries/processes is disabled.",
+      "available": false,
+      "last_health_check": "2026-11-29T22:28:44Z"
+    },
+    {
+      "id": "radare2",
+      "name": "radare2",
+      "category": "code_security",
+      "description": "Static binary inspection framework",
+      "executable": "r2",
+      "expected_version": "5.x",
+      "package": "radare2",
+      "install_source": "Kali/Debian/Ubuntu official repository; verify package provenance",
+      "required_permissions": "unprivileged local user",
+      "dependencies": [],
+      "supported_os": [
+        "Linux"
+      ],
+      "operations": [
+        "version_check",
+        "local_static_binary_analysis"
+      ],
+      "argument_schema": "{\"local_static_binary_analysis\":{\"required\":[\"path\"],\"allowed\":[\"path\"],\"types\":{\"path\":\"str\"}}}",
+      "version_args": [
+        "-v"
+      ],
+      "safe_test_args": [
+        "-v"
+      ],
+      "identity_pattern": "",
+      "output_parser": "radare2_json_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 5,
+      "resource_limits": "Safe diagnostic <=8s/8KiB; operation must use the module-specific bounded runner; no arbitrary shell; OS isolation is adapter-dependent",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": null,
+      "installed_version": null,
+      "version_exit_code": null,
+      "platform_status": "compatible",
+      "missing_dependencies": [],
+      "compatibility_status": "not_installed",
+      "safe_test": {
+        "status": "not_run",
+        "reason": "Executable missing, dependency missing, or executable identity not verified."
+      },
+      "tested": false,
+      "health_status": "missing",
+      "adapter_implementation_status": "discovery_only",
+      "adapter_notes": "radare2 is not launched; uploaded binaries are never executed.",
+      "available": false,
+      "last_health_check": "2026-11-29T22:28:44Z"
+    },
+    {
+      "id": "rizin",
+      "name": "Rizin",
+      "category": "code_security",
+      "description": "Static binary inspection framework",
+      "executable": "rz",
+      "expected_version": "0.x",
+      "package": "rizin",
+      "install_source": "Kali/Debian/Ubuntu official repository; verify package provenance",
+      "required_permissions": "unprivileged local user",
+      "dependencies": [],
+      "supported_os": [
+        "Linux"
+      ],
+      "operations": [
+        "version_check",
+        "local_static_binary_analysis"
+      ],
+      "argument_schema": "{\"local_static_binary_analysis\":{\"required\":[\"path\"],\"allowed\":[\"path\"],\"types\":{\"path\":\"str\"}}}",
+      "version_args": [
+        "-v"
+      ],
+      "safe_test_args": [
+        "-v"
+      ],
+      "identity_pattern": "",
+      "output_parser": "rizin_json_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 5,
+      "resource_limits": "Safe diagnostic <=8s/8KiB; operation must use the module-specific bounded runner; no arbitrary shell; OS isolation is adapter-dependent",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": null,
+      "installed_version": null,
+      "version_exit_code": null,
+      "platform_status": "compatible",
+      "missing_dependencies": [],
+      "compatibility_status": "not_installed",
+      "safe_test": {
+        "status": "not_run",
+        "reason": "Executable missing, dependency missing, or executable identity not verified."
+      },
+      "tested": false,
+      "health_status": "missing",
+      "adapter_implementation_status": "discovery_only",
+      "adapter_notes": "Rizin is not launched; uploaded binaries are never executed.",
+      "available": false,
+      "last_health_check": "2026-11-29T22:28:44Z"
+    },
+    {
+      "id": "ollama",
+      "name": "Ollama",
+      "category": "ai",
+      "description": "Local model runtime",
+      "executable": "ollama",
+      "expected_version": "0.x",
+      "package": null,
+      "install_source": "Official upstream release or vendor repository; manual provenance verification required",
+      "required_permissions": "loopback-only by default; model inference is separately policy-gated",
+      "dependencies": [],
+      "supported_os": [
+        "Linux"
+      ],
+      "operations": [
+        "version_check",
+        "local_runtime_status",
+        "local_model_inventory"
+      ],
+      "argument_schema": "{\"local_runtime_status\":{\"required\":[],\"allowed\":[],\"types\":{}}}",
+      "version_args": [
+        "--version"
+      ],
+      "safe_test_args": [
+        "--version"
+      ],
+      "identity_pattern": "",
+      "output_parser": "ollama_api_json_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 5,
+      "resource_limits": "Safe diagnostic <=8s/8KiB; operation must use the module-specific bounded runner; no arbitrary shell; OS isolation is adapter-dependent",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": null,
+      "installed_version": null,
+      "version_exit_code": null,
+      "platform_status": "compatible",
+      "missing_dependencies": [],
+      "compatibility_status": "not_installed",
+      "safe_test": {
+        "status": "not_run",
+        "reason": "Executable missing, dependency missing, or executable identity not verified."
+      },
+      "tested": false,
+      "health_status": "missing",
+      "adapter_implementation_status": "local_http_adapter",
+      "adapter_notes": "R14 has a loopback HTTP analyst integration; live service/model inference was not tested.",
+      "available": false,
+      "last_health_check": "2026-11-29T22:28:44Z"
+    },
+    {
+      "id": "java",
+      "name": "OpenJDK Java runtime",
+      "category": "dependency",
+      "description": "Java runtime dependency for OWASP ZAP",
+      "executable": "java",
+      "expected_version": "17.x+",
+      "package": "default-jre",
+      "install_source": "Kali/Debian/Ubuntu official repository; verify package provenance",
+      "required_permissions": "unprivileged local user",
+      "dependencies": [],
+      "supported_os": [
+        "Linux"
+      ],
+      "operations": [
+        "version_check"
+      ],
+      "argument_schema": "Fixed local diagnostic only; target operations require typed module-specific arguments",
+      "version_args": [
+        "-version"
+      ],
+      "safe_test_args": [
+        "-version"
+      ],
+      "identity_pattern": "",
+      "output_parser": "java_version_text_v1",
+      "error_parser": "exit_and_stderr_v1",
+      "timeout_seconds": 5,
+      "resource_limits": "Safe diagnostic <=8s/8KiB; operation must use the module-specific bounded runner; no arbitrary shell; OS isolation is adapter-dependent",
+      "authorization": "Not required for local version/self-test; target operations require R17.2 project scope and approval",
+      "safe_test_description": "Run fixed version/client diagnostic; no target contacted",
+      "executable_path": "/usr/bin/java",
+      "installed_version": "openjdk version \"21.0.12.1\" 2026-08-18 | OpenJDK Runtime Environment (build 21.0.12.1+1-1-deb13u1-Debian)",
+      "version_exit_code": 0,
+      "platform_status": "compatible",
+      "missing_dependencies": [],
+      "compatibility_status": "compatible",
+      "safe_test": {
+        "status": "passed",
+        "exit_code": 0,
+        "parsed_output": {
+          "format": "text",
+          "line_count": 3,
+          "summary": "openjdk version \"21.0.12.1\" 2026-08-18 OpenJDK Runtime Environment (build 21.0.12.1+1-1-deb13u1-Debian) OpenJDK 64-Bit Server VM (build 21.0.12.1+1-1-deb13u1-Debian, mixed mode, sharing)"
+        },
+        "output_bytes": 187
+      },
+      "tested": true,
+      "health_status": "operational_test_passed",
+      "adapter_implementation_status": "discovery_only",
+      "adapter_notes": "Only executable discovery and fixed safe local diagnostics are implemented; no target operation is claimed.",
+      "available": true,
+      "last_health_check": "2026-11-29T22:28:44Z"
+    }
+  ],
+  "intelligence_sources": [
+    {
+      "id": "crt_sh",
+      "name": "crt.sh Certificate Transparency search",
+      "endpoint": "https://crt.sh/",
+      "authentication": "none",
+      "operations": [
+        "passive_certificate_transparency_lookup"
+      ],
+      "safe_test": "not_run",
+      "status": "not_tested",
+      "reason": "R5 code contains a passive crt.sh lookup, but no outbound request, freshness or response-schema test was run in this environment."
+    },
+    {
+      "id": "osv_api",
+      "name": "OSV vulnerability API",
+      "endpoint": "https://api.osv.dev/v1/query",
+      "authentication": "none for public queries",
+      "operations": [
+        "package_version_vulnerability_lookup",
+        "lockfile_batch_query"
+      ],
+      "safe_test": "not_run",
+      "status": "not_tested",
+      "reason": "No outbound network request is performed by local adapter discovery; endpoint reachability and live response schema require an explicitly configured network test."
+    },
+    {
+      "id": "nvd_api",
+      "name": "NIST National Vulnerability Database API",
+      "endpoint": "https://services.nvd.nist.gov/rest/json/cves/2.0",
+      "authentication": "optional API key for higher rate limits",
+      "operations": [
+        "CVE_lookup",
+        "CPE_match_lookup"
+      ],
+      "safe_test": "not_run",
+      "status": "not_tested",
+      "reason": "No outbound request or API-key validation was performed."
+    },
+    {
+      "id": "cisa_kev",
+      "name": "CISA Known Exploited Vulnerabilities catalog",
+      "endpoint": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "authentication": "none",
+      "operations": [
+        "catalog_sync",
+        "CVE_presence_lookup"
+      ],
+      "safe_test": "not_run",
+      "status": "not_tested",
+      "reason": "No outbound request or feed-signature/freshness validation was performed."
+    },
+    {
+      "id": "github_advisories",
+      "name": "GitHub Security Advisories API",
+      "endpoint": "https://api.github.com/advisories",
+      "authentication": "token recommended for rate limits",
+      "operations": [
+        "ecosystem_advisory_lookup"
+      ],
+      "safe_test": "not_run",
+      "status": "not_tested",
+      "reason": "No outbound request or token validation was performed."
+    }
+  ]
+}

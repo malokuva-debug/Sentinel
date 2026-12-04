@@ -1,0 +1,34 @@
+import {useEffect,useState} from 'react';
+import {Activity,CheckCircle,ClipboardCheck,Download,Lock,Play,RefreshCw,ShieldAlert} from 'lucide-react';
+
+type Project={id:number;name:string;status:string;authorization_document_id:number};
+type Props={req:(path:string,opts?:RequestInit)=>Promise<any>};
+
+export default function AutonomousOperationsR1716({req}:Props){
+ const [projects,setProjects]=useState<Project[]>([]),[projectId,setProjectId]=useState(''),[preview,setPreview]=useState<any>(null),[phrase,setPhrase]=useState(''),[jobs,setJobs]=useState<any[]>([]),[report,setReport]=useState<any>(null),[scheme,setScheme]=useState<'https'|'http'>('https'),[busy,setBusy]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState('');
+ const loadProjects=async()=>{try{const d=await req('/r5/projects');setProjects(d.projects||[])}catch(e:any){setError(e.message)}};
+ useEffect(()=>{loadProjects()},[]);
+ const loadPreview=async()=>{if(!projectId)return;setBusy(true);setError('');setNotice('');setReport(null);try{const d=await req(`/r17.16/projects/${projectId}/web-validation/preview?scheme=${scheme}`);setPreview(d);setPhrase('');setJobs([])}catch(e:any){setPreview(null);setError(e.message)}finally{setBusy(false)}};
+ const start=async()=>{if(!preview||phrase!==preview.acceptance_phrase)return;setBusy(true);setError('');setNotice('');try{const d=await req(`/r17.16/projects/${projectId}/web-validation`,{method:'POST',body:JSON.stringify({acceptance_phrase:phrase,scheme})});setJobs((d.jobs||[]).map((x:any)=>x.job||{...x,status:'submission_failed'}));setNotice('Acceptance recorded. Jobs are queued and waiting for independent reviewer approval.');setPhrase('')}catch(e:any){setError(e.message)}finally{setBusy(false)}};
+ const refreshJobs=async()=>{if(!projectId)return;setBusy(true);setError('');try{const d=await req(`/r17.2/projects/${projectId}/jobs?limit=200`);setJobs((d.jobs||[]).filter((j:any)=>j.job_type==='r17.active_web_baseline'))}catch(e:any){setError(e.message)}finally{setBusy(false)}};
+ const buildReport=async()=>{if(!projectId)return;setBusy(true);setError('');try{setReport(await req(`/r17.16/projects/${projectId}/disclosure-report`))}catch(e:any){setError(e.message)}finally{setBusy(false)}};
+ const downloadReport=()=>{if(!report)return;const blob=new Blob([JSON.stringify(report,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`sentinel-r17.16-disclosure-project-${projectId}.json`;a.click();URL.revokeObjectURL(url)};
+ return <section className="panel">
+  <div className="panelhead"><div><h3><Activity size={18}/> Autonomous Operations · R17.16 DEV2</h3><p>Live, scoped web/API discovery with immutable acceptance and independent execution review.</p></div><span className="status">DEV2</span></div>
+  {error&&<div className="notice"><ShieldAlert size={16}/>{error}</div>}{notice&&<div className="notice"><CheckCircle size={16}/>{notice}</div>}
+  <div className="fieldrow"><label className="fieldlabel">Assessment project<select value={projectId} onChange={e=>{setProjectId(e.target.value);setPreview(null);setJobs([]);setReport(null)}}><option value="">Select authorized project…</option>{projects.map(p=><option key={p.id} value={p.id}>{p.name} · #{p.id} · {p.status}</option>)}</select></label><button className="secondary" disabled={!projectId||busy} onClick={loadPreview}><ClipboardCheck size={15}/> Preview exact scope</button></div>
+  {preview&&<>
+   <div className="stats"><div className="stat"><small>AUTHORIZATION SHA-256</small><strong>{preview.authorization_sha256?.slice(0,16)}…</strong></div><div className="stat"><small>REGISTERED ASSETS</small><strong>{preview.registered_in_scope_assets?.length||0}</strong></div><div className="stat"><small>WEB TARGETS</small><strong>{preview.web_targets_to_test?.length||0}</strong></div></div>
+   <h3>Exact in-scope targets</h3><div className="logbox">{preview.web_targets_to_test?.map((a:any)=><div className="logline" key={a.id}><span className="logtype completed">IN SCOPE</span><b>{a.identifier}</b><small>Asset #{a.id} · {a.asset_type}</small></div>)}</div>
+   <div className="notice"><Lock size={16}/><span>Planned activity: up to 8 read-only {scheme.toUpperCase()} GET/OPTIONS requests per target (root, CORS preflight, robots.txt, sitemap.xml, security.txt and common API documentation paths). No redirects, mutations, exploit payloads, login attempts or data extraction. Every job requires independent reviewer approval.</span></div>
+   <div className="fieldrow"><label className="fieldlabel">Protocol<select value={scheme} onChange={e=>{setScheme(e.target.value as 'https'|'http');setPreview(null);setPhrase('')}}><option value="https">HTTPS</option><option value="http">HTTP</option></select></label></div>
+   <label className="fieldlabel">Explicit acceptance — type the exact phrase shown below<input value={phrase} onChange={e=>setPhrase(e.target.value)} placeholder={preview.acceptance_phrase}/></label>
+   <div className="notice"><ClipboardCheck size={16}/><code>{preview.acceptance_phrase}</code></div>
+   <button className="primary" disabled={busy||phrase!==preview.acceptance_phrase||!preview.web_targets_to_test?.length} onClick={start}><Play size={15}/> Accept scope and queue active tests</button>
+  </>}
+  <div className="panelhead" style={{marginTop:24}}><div><h3>Execution jobs</h3><p>Reviewers approve jobs in the Execution Center; this workspace does not bypass that gate.</p></div><button className="secondary" disabled={!projectId||busy} onClick={refreshJobs}><RefreshCw size={14}/> Refresh</button></div>
+  {jobs.length?jobs.map((j:any)=><div className="listrow" key={j.id||`${j.asset_id}-${j.target}`}><div className="grow"><b>{j.target||`Asset #${j.asset_id}`}</b><small>{j.id||j.error||'Not submitted'} · {j.current_operation||''}</small></div><span className={'status '+(j.status==='completed'?'completed':j.status==='failed'||j.status==='permission_denied'?'failed':'')}>{j.status||'unknown'}</span></div>):<p className="hint">No R17.16 jobs loaded. Preview a project and accept its exact scope to queue tests.</p>}
+  <div className="fieldrow"><button className="secondary" disabled={!projectId||!jobs.length||busy} onClick={buildReport}><ClipboardCheck size={15}/> Build disclosure report</button>{report&&<button className="primary" onClick={downloadReport}><Download size={15}/> Export JSON report</button>}</div>
+  {report&&<div className="analysis"><h3>Disclosure report · {report.status}</h3><div className="stats"><div className="stat"><small>OBSERVATIONS</small><strong>{report.observations?.length||0}</strong></div><div className="stat"><small>CONFIRMED EXPLOITS</small><strong>0</strong></div><div className="stat"><small>JOBS COMPLETE</small><strong>{report.jobs_completed}/{report.jobs_total}</strong></div></div><p>{report.conclusion}</p><small>SHA-256: {report.sha256}</small></div>}
+ </section>
+}

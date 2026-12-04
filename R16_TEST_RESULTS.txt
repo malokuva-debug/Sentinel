@@ -1,0 +1,22 @@
+SENTINEL AI R16 DEV1 — TEST RESULTS
+
+Backend compileall: PASS
+Full backend regression: 282 tests PASS (R3–R16)
+R16 unit + API tests: 25 tests PASS
+FastAPI OpenAPI generation: PASS (229 total paths; 29 R16 paths / 31 methods)
+Frontend TS/TSX syntax transpilation: PASS (16 files, 0 syntax diagnostics)
+SQLite migration 16 -> 17: PASS
+R15 -> R16 additive migration and integrity: PASS
+Workflow DAG/cycle/duplicate/type/timeout/retry/condition validation: PASS
+Human approval checkpoint and reviewer role boundary: PASS
+Authorization revocation blocks new workflow execution: PASS
+Retry and cancellation tests: PASS
+Worker registration, assignment, lease expiry, stale-token rejection and completion: PASS
+Asset-change synchronization: PASS
+Signed webhook verification and replay rejection: PASS
+Plugin signature verification / bad signature rejection: PASS
+Backup/restore and R3–R15 regression tests: PASS
+
+Non-fatal ResourceWarning messages for SQLite connections remain in legacy migration/test code.
+
+Not verified: full frontend TypeScript typecheck/Vite production build (frontend/node_modules absent); physical Kali/Windows deployments; remote worker transport (intentionally disabled); third-party plugin execution (intentionally disabled); outbound webhooks; high-availability scheduler or multi-process distributed locking.

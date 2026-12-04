@@ -1,0 +1,1 @@
+{"asset_id":7,"cve":"CVE-2021-44228","title":"Log4Shell advisory match","severity":"critical","cvss":10.0,"epss":0.97,"kev":true,"exposure":"internet","asset_importance":"critical","business_impact":"critical","evidence":[{"source_tool":"osv-scanner","evidence_type":"package_advisory","verified_signal":true,"package":"log4j-core"}]}
